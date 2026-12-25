@@ -1213,7 +1213,7 @@
 
     <div class="recipe-grid" id="recipeGrid"></div>
     <div id="recipeEmpty"></div>
-    <p style="color:var(--ink-soft); font-size:13px; margin-top:18px">聖誕三道是你訂好的食譜；其餘 16 道菜名是你的收藏，食材與做法先放範例，之後換成你自己的。排好的菜單和新增的食譜會自動存在這支手機裡，下次打開還在。</p>
+    <p style="color:var(--ink-soft); font-size:13px; margin-top:18px">聖誕三道與火龍果檸檬莎莎醬是你訂好的食譜；其餘 16 道菜名是你的收藏，食材與做法先放範例，之後換成你自己的。排好的菜單和新增的食譜會自動存在這支手機裡，下次打開還在。</p>
   </div>
   </section>
 
@@ -1384,7 +1384,7 @@ var MOODS = [
   { id:"treat",  label:"犒賞自己" }
 ];
 
-/* ---------- 你的食譜：16 道收藏（食材與做法是範例）＋聖誕三道（你訂好的真食譜） ---------- */
+/* ---------- 你的食譜：16 道收藏（食材與做法是範例）＋4 道你訂好的真食譜 ---------- */
 function R(id,name,cat,time,diff,serv,hook,icon,color,tags,ing,steps,tip){
   return {id:id,name:name,cat:cat,time:time,diff:diff,serv:serv,hook:hook,icon:icon,color:color,tags:tags,ing:ing,steps:steps,tip:tip};
 }
@@ -1480,15 +1480,26 @@ R("r19","白酒蒜香炒野菇","side",10,"簡單",2,"乾煎出焦香，白酒�
    "加入奶油與蒜末：待菇類表面上色後，放入無鹽奶油與蒜末拌炒約 1 分鐘，炒出蒜香。",
    "嗆入白酒收汁：沿鍋邊倒入不甜白酒，大火拌炒約 30 秒至酒精揮發、湯汁略微濃縮。",
    "調味起鍋：加入鹽與黑胡椒拌勻，起鍋前撒上少許巴西里碎或義式香料即可盛盤。"],
-  "菇類碰水容易在炒的過程中出水變成「水煮菇」，保持乾燥並先鋪平乾煎是炒出餐廳焦香感的關鍵。剩下的白酒剛好可以配餐喝；若不想加酒，也可改用等量高湯加幾滴檸檬汁提鮮。炒完留在盤底的蒜香奶油湯汁非常鮮美，可以直接拿法棍切片沾著吃。")
+  "菇類碰水容易在炒的過程中出水變成「水煮菇」，保持乾燥並先鋪平乾煎是炒出餐廳焦香感的關鍵。剩下的白酒剛好可以配餐喝；若不想加酒，也可改用等量高湯加幾滴檸檬汁提鮮。炒完留在盤底的蒜香奶油湯汁非常鮮美，可以直接拿法棍切片沾著吃。"),
+/* 你新增的真食譜：份量、食材、調味、步驟、筆記照你的版本，不掛範例標籤 */
+R("r20","火龍果檸檬莎莎醬","side",10,"簡單",2,"配香煎脆皮鮭魚或烤法棍","bowl","#b8547d",["quick"],
+  [["火龍果（紅肉配色最亮眼，白肉亦可）",0,"約半顆"],["黃檸檬（榨汁）",0,"約1/4顆"],
+   ["小番茄（切細丁，選加）",0,"3～4顆"],["蒜頭（切極細末，選加）",0,"半瓣"],
+   ["橄欖油（調味）",0,"約1小匙"],["檸檬汁（調味）",0,"約1～1.5茶匙"],
+   ["鹽（調味）",0,"少許約1小撮"],["黑胡椒（調味）",0,"適量"]],
+  ["火龍果室溫回溫，去皮切0.5～1公分小丁；小番茄去籽切細丁、蒜切極細末。",
+   "果丁入小碗，淋橄欖油與檸檬汁。",
+   "撒鹽與黑胡椒，湯匙由下往上輕拌，避免壓爛出水。",
+   "室溫靜置5～10分鐘，配香煎脆皮鮭魚或烤法棍。"],
+  "紅肉易染色用好洗砧板/戴手套；吃前再拌鹽與檸檬汁避免出水；經期前身體偏涼先回溫配熱鮭魚；鹽一點點襯果甜、配油脂鮭魚解膩。")
 ];
 var byId = {};
-/* 只有前 16 道收藏菜的食材/做法是範例；聖誕三道是真食譜，不標範例 */
+/* 只有前 16 道收藏菜的食材/做法是範例；聖誕三道與火龍果檸檬莎莎醬是真食譜，不標範例 */
 recipes.forEach(function(r){
   byId[r.id] = r;
-  r.sample = ["r17","r18","r19"].indexOf(r.id) < 0;
+  r.sample = ["r17","r18","r19","r20"].indexOf(r.id) < 0;
 });
-/* 19 道種子食譜永遠在：手機存的狀態只能「加上」自己新增的，
+/* 20 道種子食譜永遠在：手機存的狀態只能「加上」自己新增的，
    不能覆寫、不能洗掉種子。任何合併或渲染前都先過這一關，
    缺了就補回、重複的只留一份，廚房永遠列得出全部食譜。 */
 var SEED_RECIPES = recipes.slice();
@@ -1834,7 +1845,7 @@ function loadState(){
           });
           recipes = customs.concat(SEED_RECIPES);
         }
-        ensureRecipes(); /* 種子 19 道一定在，存的狀態洗不掉 */
+        ensureRecipes(); /* 種子 20 道一定在，存的狀態洗不掉 */
         if(data.plan && typeof data.plan === "object"){
           var restored = {};
           Object.keys(data.plan).forEach(function(date){
@@ -1883,7 +1894,7 @@ function loadState(){
       }
     } catch(e){ /* 資料壞掉就當第一次來，不顯示錯菜 */ }
   }
-  ensureRecipes(); /* 不管存的狀態長怎樣，19 道種子都在 */
+  ensureRecipes(); /* 不管存的狀態長怎樣，20 道種子都在 */
   saveReady = true;
   renderCatChips();
 }
@@ -3272,7 +3283,7 @@ function conditionTag(r){
   return "";
 }
 function renderRecipes(){
-  ensureRecipes(); /* 我的食譜永遠從完整的 19 道＋自加食譜開始列 */
+  ensureRecipes(); /* 我的食譜永遠從完整的 20 道＋自加食譜開始列 */
   function matchesSearch(r){
     if(!searchText) return true;
     if(r.name.indexOf(searchText) >= 0) return true;
