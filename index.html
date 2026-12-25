@@ -74,7 +74,8 @@
   .notes-toggle{margin-left:auto; flex:none; border:1.5px solid rgba(248,239,219,.45); color:#f8efdb;
     border-radius:999px; padding:6px 14px; font-size:13px; font-weight:700}
   .notes-toggle[aria-pressed="true"]{background:var(--gold); color:var(--gold-ink); border-color:var(--gold)}
-  /* 頂部日期列就是約會菜單入口：有底色、有 ›，一眼看得出可以點 */
+  /* 頂部日期列就是約會菜單入口：有底色、有 ›，一眼看得出可以點。
+     只在廚房／餐桌計畫出現，今日菜單（客人頁）不放 */
   .date-entry{display:flex; align-items:center; justify-content:center; gap:7px; width:100%;
     margin-top:8px; min-height:46px; padding:8px 14px; border-radius:999px;
     background:rgba(248,239,219,.13); border:1.5px solid rgba(224,170,62,.65);
@@ -536,7 +537,8 @@
   #tableSection .sec-head{margin-top:6px}
   #tableSection .slot{min-height:128px}
   .table-actions{margin-top:12px}
-  /* 約會菜單入口在頂部日期列，今日頁不再放一張重複的大節日卡 */
+  /* 約會菜單入口在廚房／餐桌計畫的頂部日期列；今日頁是客人頁，
+     只用標題講這桌是什麼（12/25 · 聖誕菜單），不放入口、不放節日卡 */
   /* 蒸籠線條保持簡約，掀蓋與蒸氣永遠完整留在卡片裡，不溢出、不被切 */
   .steamer-svg{overflow:visible}
   #steamerArt{padding:0 18px}
@@ -822,9 +824,9 @@
   .share-kitchen-note .btn-gold{width:100%; min-height:48px; font-size:16px}
 
   /* ---------- 頂部間距統一（Claude review）：全分頁同一把尺 ----------
-     安全區下 12 → 招牌 → 12 → 日期列 44 → 12 → 條紋線 8 → 20 → 第一張卡／切換
-     → 12 → 內容；卡片間 12；左右邊距 16。任何東西不貼線。
-     分頁名稱底部導覽已經講了，頁面上不重複標題。 */
+     安全區下 12 → 招牌 →（廚房／餐桌計畫：12 → 日期列 44 → 12）→ 條紋線 8
+     → 20 → 第一個內容（今日菜單標題／功能切換）→ 12 → 卡片；卡片間 12；
+     左右邊距 16。任何東西不貼線。今日菜單沒有日期列，招牌下直接條紋線。 */
   header .wrap{padding:calc(12px + env(safe-area-inset-top,0px)) 16px 12px}
   /* 條紋線佔自己的 8px，不疊在 padding 上：日期列→12→線→20→第一張卡／切換 */
   header::after{position:static; display:block; height:8px}
@@ -837,6 +839,14 @@
   .menu-cards{gap:12px; margin-top:0}
   .menu-empty{margin-top:0}
   .old-menu-badge{margin:0 0 12px}
+  /* 客人頁的菜單標題：日期＋這桌的名字（12/25 · 聖誕菜單），不是按鈕；
+     招牌→條紋線→20→標題→12→第一張卡，跟其他分頁同一把尺 */
+  .menu-context-row{display:flex; align-items:center; gap:10px; flex-wrap:wrap; margin:0 0 12px}
+  .menu-context{margin:0; font-size:21px; color:var(--green); white-space:nowrap}
+  @media (prefers-color-scheme: dark){ .menu-context{color:var(--gold)} }
+  .menu-context-date{color:var(--gold-deep)}
+  .menu-context-sep{color:var(--ink-soft); font-weight:400}
+  .menu-context-row .old-menu-badge{margin:0}
   #kitchenPrep .slots{gap:12px}
   .kitchen-actions{margin-top:12px}
   .segmented{margin-top:0}
@@ -998,6 +1008,66 @@
   .reveal-area .combo-item{padding:6px 2px}
   .reveal-area .combo-item .c-name{font-size:13.5px}
 
+
+  /* ---------- 真機影片修正：客人頁只放菜／挑菜緊湊頁首／抽屜不透影 ----------
+     挑菜第一屏（390×844）：把手+返回列 → 標題+一行副標+進度 →
+     sticky 分類頁籤+搜尋列 → 菜卡 76px 一張，第一屏至少看到 4 張。
+     捲動時標題與進度捲走（收起），頁籤與搜尋黏在返回列正下方，
+     兩者都是實底，菜卡從底下滑過、不透出來、不被返回鈕蓋住。 */
+  html{scroll-behavior:auto}
+  .overlay{background:var(--green-deep)} /* 不透明：底層頁面不透出殘影 */
+  .sheet{transition:none}
+  .sheet-bar{border-bottom:1.5px solid var(--line);
+    box-shadow:0 10px 14px -10px rgba(20,64,47,.35)}
+  .decision-head{border-bottom:1.5px solid var(--line);
+    box-shadow:0 10px 14px -10px rgba(20,64,47,.35)}
+  .menu-card-name{display:block; white-space:nowrap; overflow:hidden; text-overflow:ellipsis}
+  .menu-card-meta{overflow:hidden; text-overflow:ellipsis}
+  .picker-title-row{display:flex; align-items:flex-start; gap:12px}
+  .picker-title-text{flex:1; min-width:0}
+  .picker-title-row h2{margin:0; font-size:22px; line-height:1.3}
+  .picker-sub{margin:2px 0 0; font-size:13.5px; color:var(--ink-soft);
+    white-space:nowrap; overflow:hidden; text-overflow:ellipsis}
+  .picker-progress{margin-top:8px; flex-wrap:nowrap; gap:5px}
+  .picker-progress span{font-size:12px; padding:2px 8px}
+  .picker-current{display:flex; align-items:center; gap:8px; margin-top:8px;
+    padding:4px 6px 4px 12px; font-size:13.5px}
+  .picker-current-text{flex:1; min-width:0; white-space:nowrap;
+    overflow:hidden; text-overflow:ellipsis}
+  .picker-clear{flex:none; padding:6px 8px; min-height:40px; font-size:13.5px}
+  /* 返回列高 58、sticky top:-10，底邊在 48；頁籤+搜尋黏在 48 正下方 */
+  .picker-sticky{position:sticky; top:48px; z-index:5; background:var(--cream);
+    margin:6px -20px 0; padding:8px 20px 10px;
+    border-bottom:1.5px solid var(--line);
+    box-shadow:0 12px 16px -12px rgba(20,64,47,.35)}
+  .picker-cat-row{margin-top:0}
+  .picker-search-row{display:flex; align-items:center; gap:8px; margin-top:8px}
+  .picker-search-row .search-box{flex:1; min-width:0; min-height:48px; padding:0 12px}
+  .picker-search-row .search-box input{min-height:44px}
+  .picker-draw{flex:none; padding:8px 2px; font-size:14.5px}
+  .picker-done{flex:none; height:48px; min-height:48px; padding:0 18px}
+  /* 菜卡等高 76：菜名一行、分類·時間·hook 一行，長了用 … 截斷，
+     不再把最後一個字（柔／聲／來／漿）孤零零折到第二行 */
+  .picker-item{height:76px; min-height:76px; margin-top:8px; padding:10px 14px;
+    gap:10px; overflow:hidden}
+  .picker-item>svg{flex:none}
+  .picker-item .p-text{flex:1; min-width:0}
+  .picker-item .p-name{display:block; font-size:16px; line-height:1.35;
+    white-space:nowrap; overflow:hidden; text-overflow:ellipsis}
+  .picker-item .p-meta{display:block; margin-top:2px; font-size:13px; line-height:1.45;
+    white-space:nowrap; overflow:hidden; text-overflow:ellipsis}
+  /* 今天要煮是食譜入口、不是第二份格子：標題講清用途，列變矮變輕，
+     四格仍是廚房第一屏的主角（點格換菜、點列看食譜） */
+  .cook-today{margin-top:18px}
+  .cook-today h3{display:flex; align-items:baseline; gap:8px; margin:0 2px 8px; font-size:16px}
+  .cook-today-sub{font-size:12.5px; font-weight:400; color:var(--ink-soft); white-space:nowrap}
+  .cook-today-list{gap:8px}
+  .cook-row{min-height:48px; padding:6px 12px; gap:10px;
+    border-width:1.5px; border-radius:14px}
+  .cook-row-name{font-size:15px; white-space:nowrap; overflow:hidden; text-overflow:ellipsis}
+  .cook-row-recipe{flex:none; font-size:13px; font-weight:700;
+    color:var(--gold-deep); white-space:nowrap}
+
   @media (prefers-reduced-motion: reduce){
     .xmas-light{animation:none}
     html.snap-on{scroll-snap-type:none}
@@ -1097,7 +1167,8 @@
         <button class="music-toggle" id="musicToggle" aria-pressed="false" aria-label="背景音樂開關">♪ 已靜音</button>
       </span>
     </div>
-    <button class="date-entry" id="dateEntry"><span id="dateEntryDate">今天</span><span class="date-entry-sep" aria-hidden="true">｜</span><span class="date-entry-action" id="dateEntryAction">約會菜單</span><span class="date-entry-arrow" aria-hidden="true">›</span></button>
+    <!-- 日期列＝約會菜單入口，只在廚房／餐桌計畫出現；今日菜單是客人頁，不放入口 -->
+    <button class="date-entry hidden" id="dateEntry"><span id="dateEntryDate">今天</span><span class="date-entry-sep" aria-hidden="true">｜</span><span class="date-entry-action" id="dateEntryAction">約會菜單</span><span class="date-entry-arrow" aria-hidden="true">›</span></button>
   </div>
 </header>
 
@@ -1243,10 +1314,11 @@
         <p class="ux-note"><b>設計筆記 · 四格自由選：</b>主菜／配菜／湯品／主食是菜的分類標籤，不是格子的名字——四格完全自由，想排兩道配菜加一道主菜、第四格空著也可以。進度永遠是已排 x/4，排 1 道就能確認、傳連結，客人只看到排好的菜，空格不出現。按「＋今日」先進第一個空格，完全不問；四格都滿了才跳出「要換掉哪一道」，列出現在四道自己選，不自動盯著同分類那道。挑菜抽屜頁籤預設「全部」，全部／主菜／配菜／湯品／主食只是篩選。蒸籠「配一桌」在內部配均衡的一桌（含主食）再放進自由格，「補完」只補空格、保留手挑，心情錨點照舊；用食材配也只補空格。分享連結照舊編四個位置，空位是「-」，舊連結照樣打得開。</p>
         <p class="ux-note"><b>設計筆記 · 反向搜尋（Reverse Search）：</b>蒸籠是「食譜 → 食材」（先決定吃什麼，再列購買清單）；用食材配把方向倒過來——「食材 → 食譜」，因為你常常先買菜、後決定。這叫以限制為先的決策（Constraint-first）：手邊有什麼，就是最強的篩選條件。它從廚房的「用食材配」進來、不是新分頁，抽屜裡不再重複放一排模式切換，因為任務沒變（決定今天吃什麼），變的只是起點；多一個分頁反而讓人先煩惱「該去哪一頁」。結果用「現在就能做／差 1 樣」分組而不是只給完美答案，這是滿意即可（Satisficing）：差一樣也能煮，缺的那樣順路買就好。</p>
         <p class="ux-note"><b>設計筆記 · 一份資料，多種檢視：</b>日曆和約會菜單不是兩個目的地，是同一份計畫的兩種縮放——日曆看「哪天吃什麼」，約會菜單看「那一桌怎麼安排」。在約會菜單套用的菜，日曆上立刻看得到，因為餐桌引用食譜，永遠不複製。「本週」檢視拿掉了：日曆已經能看接下來的日子，多一個檢視只是多一個要猜的地方。</p>
-        <p class="ux-note"><b>設計筆記 · 範本優於空白頁＋情境式呈現：</b>約會菜單不該寫「還沒有菜單」。先擺範本——人數、預算、菜色、備餐時間軸都預填好，用改的，永遠不用從零想像。入口放在頂部日期列，固定寫「約會菜單」；節日前 7 天（農曆新年 14 天）一點直達那桌的詳情，平常進列表，不加新卡、不繞路。從今日菜單進去逛的人是客人，只看介紹、沒有套用按鈕。低頻功能不配常駐分頁，但要找得到、需要時自己浮上來。</p>
+        <p class="ux-note"><b>設計筆記 · 範本優於空白頁＋情境式呈現：</b>約會菜單不該寫「還沒有菜單」。先擺範本——人數、預算、菜色、備餐時間軸都預填好，用改的，永遠不用從零想像。入口放在廚房／餐桌計畫的頂部日期列，固定寫「約會菜單」；節日前 7 天（農曆新年 14 天）一點直達那桌的詳情，平常進列表，不加新卡、不繞路。今日菜單是客人頁，上面不放這個入口——這桌是什麼用標題直接講清：聖誕節就是「12/25 · 聖誕菜單」，平常日子「12/26 · 今日菜單」，客人不用點進去猜，傳來的舊連結也照它那天的日期和節日名標。用連結進來逛的人是客人，只看介紹、沒有套用按鈕。低頻功能不配常駐分頁，但要找得到、需要時自己浮上來。</p>
         <p class="ux-note"><b>設計筆記 · 收尾：</b>決定完不算結束——把下一步（買什麼）直接交到你手上，任務才真的完成。清單先合併重複食材、再把常備調味料收起來，市場裡只看要買的。</p>
         <p class="ux-note"><b>設計筆記 · 漸進式揭露：</b>先概覽、再食材、最後一步一畫面的烹飪模式。資訊切成小塊（Chunking），手沾滿麵粉也看得懂；廚房小筆記獨立成框，永遠不混進步驟。</p>
-        <p class="ux-note"><b>設計筆記 · 間距同一把尺：</b>全分頁頂部都一樣——安全區下 12、招牌到日期列 12、日期列 44 高、離條紋線 12、線下 20 直接是第一張卡或功能切換、卡片間 12、左右邊距 16。間距統一，眼睛不用在每一頁重新找起點，也沒有東西貼著線。分頁名稱底部導覽已經講了，正在看的那一頁上面不再重複一次標題；提示也只講畫面上還看不到的事（例如連結已複製、可以復原），不重複唸一次已經顯示的文字。</p>
+        <p class="ux-note"><b>設計筆記 · 客人頁只放菜、挑菜頁首要緊湊：</b>今日菜單是給點進來的人看的，菜下面不放「去廚房按傳菜單」這種煮飯的人才需要的指令，上面也不放約會菜單入口——入口只在切換／規劃的分頁（廚房、餐桌計畫）出現，客人頁只用標題講這桌是什麼。確認、傳送狀態只在廚房講，這是角色分離的最後一哩。挑菜抽屜的頁首以前佔半屏，菜還沒看到就先捲；現在副標一行、進度一列、搜尋和「幫我抽一道／完成」同一列，標題捲走就收起，分類頁籤和搜尋黏在返回列下方（實底，菜卡從底下滑過不透影、也不被返回鈕蓋住）。菜卡等高，分類・時間・一句話介紹同一行，太長用刪節號截斷，不把最後一個字孤零零折到第二行。四格下方「今天要煮」標明是食譜入口、列變矮變輕：點格子是換菜、點列是看食譜，兩件事不混。</p>
+        <p class="ux-note"><b>設計筆記 · 間距同一把尺：</b>全分頁頂部同一把尺——安全區下 12、招牌；廚房／餐桌計畫招牌下 12 是日期列（44 高）、離條紋線 12；今日菜單沒有日期列，招牌下直接條紋線。線下 20 是第一個內容（菜單標題／功能切換），標題下 12 第一張卡，卡片間 12、左右邊距 16。間距統一，眼睛不用在每一頁重新找起點，也沒有東西貼著線。分頁名稱底部導覽已經講了，頁面上不再重複一次分頁名；今日菜單的標題講的是這桌的情境（日期＋聖誕菜單／今日菜單），不是分頁名重播；提示也只講畫面上還看不到的事（例如連結已複製、可以復原），不重複唸一次已經顯示的文字。</p>
       </div>
     </div>
   </section>
@@ -1623,6 +1695,36 @@ window.addEventListener("popstate", function(){
   var entry = navStack.pop();   /* 手機／瀏覽器返回：退一格，不離開、不重置 */
   if(entry) undoLayer(entry);
 });
+/* 抽屜開著時背景 inert：底層不只被不透明遮罩蓋住，
+   鍵盤焦點和螢幕閱讀器也進不去，不會跟抽屜內容疊在一起讀。
+   蒸籠抽屜在 main 裡面，所以那時只 inert 各分頁、保留抽屜本身。 */
+function refreshDrawerInert(){
+  var home = $("home");
+  if(home && !home.classList.contains("hidden") && !home.classList.contains("leaving")) return;
+  var sheetOpen = $("sheetRoot").children.length > 0;
+  var decisionOpen = !$("decisionOverlay").classList.contains("hidden");
+  var header = document.querySelector("header");
+  var main = document.querySelector("main");
+  var nav = document.querySelector("nav.bottom");
+  function set(el, on){
+    if(!el) return;
+    if(on && document.activeElement && el.contains(document.activeElement)){
+      document.activeElement.blur();
+    }
+    el.inert = on;
+    if(on) el.setAttribute("aria-hidden", "true");
+    else el.removeAttribute("aria-hidden");
+  }
+  if(sheetOpen){
+    set(header, true); set(main, true); set(nav, true);
+  } else if(decisionOpen){
+    set(header, true); set(nav, true); set(main, false);
+    main.querySelectorAll(":scope > section.view").forEach(function(sec){ set(sec, true); });
+  } else {
+    set(header, false); set(main, false); set(nav, false);
+    if(main) main.querySelectorAll(":scope > section.view").forEach(function(sec){ set(sec, false); });
+  }
+}
 var lockCount = 0, lockedScrollY = 0;
 function lockScroll(){
   if(lockCount === 0){
@@ -1638,7 +1740,7 @@ function unlockScroll(){
   if(lockCount === 0){
     document.body.classList.remove("locked");
     document.body.style.top = "";
-    window.scrollTo(0, lockedScrollY);
+    window.scrollTo({ top:lockedScrollY, behavior:"instant" });
   }
 }
 
@@ -1786,8 +1888,9 @@ function loadState(){
   renderCatChips();
 }
 
-/* 頂部日期列＝約會菜單入口：節日窗口內（前 7 天到當天，農曆新年 14 天）
-   原地變成「看聖誕菜單」一點直達詳情；平常日子就是「約會菜單」進列表 */
+/* 頂部日期列＝約會菜單入口，只在廚房／餐桌計畫顯示（switchView 控制）：
+   節日窗口內（前 7 天到當天，農曆新年 14 天）一點直達那桌詳情；
+   平常日子進約會菜單列表。今日菜單不放這一列，改用標題講這桌是什麼 */
 function activeFestival(){
   var inWindow = festivals.filter(function(f){
     if(!f.date) return false;
@@ -1866,13 +1969,16 @@ function switchView(view, keepScroll){
   ["menu","kitchen","plan"].forEach(function(v){
     $("view-"+v).classList.toggle("hidden", v !== view);
   });
+  /* 約會菜單入口（頂部日期列）只在切換／規劃的分頁出現；
+     今日菜單是客人頁，上面只講這桌是什麼，不放入口拉客人走 */
+  $("dateEntry").classList.toggle("hidden", view === "menu");
   document.querySelectorAll("nav.bottom button").forEach(function(b){
     if(b.getAttribute("data-view") === view) b.setAttribute("aria-current","page");
     else b.removeAttribute("aria-current");
   });
   switchKitchen(kitchenView);
   updateSnap();
-  if(!keepScroll) window.scrollTo({ top:0, behavior: reducedMotion ? "auto" : "smooth" });
+  if(!keepScroll) window.scrollTo({ top:0, behavior:"instant" }); /* 切頁直接到位，平滑捲動會跟抽屜轉場疊出殘影 */
 }
 document.querySelectorAll("nav.bottom button").forEach(function(b){
   b.addEventListener("click", function(){
@@ -1894,6 +2000,24 @@ $("notesToggle2").addEventListener("click", toggleNotes);
 /* ============================================================
    今日菜單（客人，唯讀）＋廚房備今天（煮飯的人）
    ============================================================ */
+/* 這桌叫什麼：節日當天直接講節日名（客人一眼知道這就是聖誕菜單），
+   平常日子是今日菜單；傳來的舊連結照它那天的日期命名，不冒充今天 */
+function menuNameForDate(iso){
+  var p = iso.split("-"), m = +p[1], d = +p[2];
+  if(m === 12 && d === 25) return "聖誕菜單";
+  if(m === 12 && d === 24) return "平安夜菜單";
+  var cny = festivals.filter(function(f){ return f.id === "cny"; })[0];
+  if(cny && iso === cny.date) return "圍爐菜單"; /* 除夕每年不同，用範本那桌的日期比對 */
+  return iso === TODAY ? "今日菜單" : "菜單";
+}
+function menuContextHtml(dateIso, fromShare){
+  var old = fromShare && dateIso !== TODAY;
+  return '<div class="menu-context-row"><h2 class="menu-context">' +
+    '<span class="menu-context-date">' + shortDateLabel(dateIso) + '</span>' +
+    '<span class="menu-context-sep" aria-hidden="true"> · </span>' +
+    menuNameForDate(dateIso) + '</h2>' +
+    (old ? '<span class="old-menu-badge">這是那天的菜單</span>' : '') + '</div>';
+}
 function renderMenu(){
   var t, dateIso, fromShare = !!shareMenu;
   if(fromShare){ t = shareMenu.slots; dateIso = shareMenu.date; }
@@ -1904,7 +2028,7 @@ function renderMenu(){
   var body = $("menuBody");
   if(!dishes.length){
     if(hasArrangedBefore && !fromShare){
-      body.innerHTML =
+      body.innerHTML = menuContextHtml(dateIso, fromShare) +
         '<div class="menu-empty">' + pixelIcon("steamer","#d9b878",72) +
         '<h3>今天還沒決定吃什麼</h3><p>蒸籠還蓋著，去廚房排好，<br />這裡就會出現今天的菜單。</p>' +
         '<button class="btn-gold" id="menuGoKitchen">去廚房排菜</button></div>';
@@ -1912,17 +2036,16 @@ function renderMenu(){
         switchView("kitchen"); switchKitchen("prep");
       });
     } else {
-      /* 客人版空狀態不放第二顆約會菜單按鈕，入口只有頂部日期列 */
-      body.innerHTML =
+      /* 客人版空狀態不放約會菜單入口，標題先講清這桌是什麼 */
+      body.innerHTML = menuContextHtml(dateIso, fromShare) +
         '<div class="menu-empty">' + pixelIcon("steamer","#d9b878",72) +
         '<p class="menu-empty-text">今天還沒排菜，等主人分享這桌的菜單。</p></div>';
     }
     return;
   }
-  var html = "";
-  if(fromShare && dateIso !== TODAY){
-    html += '<span class="old-menu-badge">這是 ' + shortDateLabel(dateIso) + ' 的菜單</span>';
-  }
+  /* 標題講清這桌是什麼（12/25 · 聖誕菜單）；舊連結的日期照舊標，
+     旁邊一顆小徽章講明是那天的菜單，不讓客人以為是今天 */
+  var html = menuContextHtml(dateIso, fromShare);
   html += '<div class="menu-cards">' + dishes.map(function(x){
     var r = x.r;
     return '<button class="menu-card" data-menu-dish="'+r.id+'" aria-label="'+CATS[r.cat]+'：'+esc(r.name)+'，看介紹">' +
@@ -1932,29 +2055,14 @@ function renderMenu(){
       '<span class="menu-card-meta" style="display:block">'+esc(r.hook)+'</span></span>' +
       '<span class="menu-card-arrow" aria-hidden="true">›</span></button>';
   }).join("") + '</div>';
-  if(!fromShare){
-    if(confirmedMenu && tableEqual(confirmedMenu.slots, t)){
-      var sharedSameM = lastSharedMenu && lastSharedMenu.date === TODAY && slotsEqual(lastSharedMenu.slots, t);
-      var copiedSameM = lastCopiedMenu && lastCopiedMenu.date === TODAY && slotsEqual(lastCopiedMenu.slots, t);
-      html += sharedSameM
-        ? '<p class="menu-note">已傳送，他看到的就是這桌。</p>'
-        : copiedSameM
-        ? '<p class="menu-note">連結已複製，貼給他就能看這桌。</p>'
-        : '<p class="menu-note">菜單確認好了，去廚房按「傳菜單給他」就能傳出去。</p>';
-    } else if(confirmedMenu){
-      html += '<p class="menu-note">菜單改過了，記得重新傳連結——他看到的還是上一版。<button id="menuGoConfirm">去廚房確認更新 ›</button></p>';
-    } else {
-      html += '<p class="menu-note">這是還沒確認的草稿。<button id="menuGoConfirm">去廚房確認菜單 ›</button></p>';
-    }
-  }
+  /* 今日菜單是客人的頁：只放菜，不放「去廚房按傳菜單」這類廚房指令。
+     確認／傳送狀態只在廚房講（renderKitchenActions 的狀態列）。 */
   body.innerHTML = html;
   body.querySelectorAll("[data-menu-dish]").forEach(function(el){
     el.addEventListener("click", function(){
       openRecipe(el.getAttribute("data-menu-dish"), true, "返回今日菜單"); /* 客人只看介紹 */
     });
   });
-  var go = $("menuGoConfirm");
-  if(go) go.addEventListener("click", function(){ switchView("kitchen"); switchKitchen("prep"); });
 }
 /* 傳菜單連結進來時，今日菜單看的是傳來的那桌，廚房是這支手機自己的桌子。
    兩邊不一樣就明講，並給一鍵把那桌放進廚房——不默默覆蓋，也不讓人猜
@@ -2029,14 +2137,14 @@ function renderTodaySlots(){
   /* 今天要煮：已選的菜整列可點，直接開食譜 */
   var cookList = SLOTS.filter(function(slot){ return t[slot] && byId[t[slot]]; });
   $("cookToday").innerHTML = cookList.length
-    ? '<div class="cook-today"><h3>今天要煮</h3><div class="cook-today-list">' +
+    ? '<div class="cook-today"><h3>今天要煮<span class="cook-today-sub">點一道看食譜</span></h3><div class="cook-today-list">' +
       cookList.map(function(slot){
         var r = byId[t[slot]];
         return '<button class="cook-row" data-cook-recipe="'+r.id+'" aria-label="'+CATS[r.cat]+'：'+esc(r.name)+'，看食譜">' +
           '<span class="cook-row-cat">'+CATS[r.cat]+'</span>' +
           '<span class="cook-row-name">'+esc(r.name)+'</span>' +
           '<span class="cook-row-meta">'+r.time+' 分鐘</span>' +
-          '<span class="cook-row-arrow" aria-hidden="true">›</span></button>';
+          '<span class="cook-row-recipe" aria-hidden="true">食譜 ›</span></button>';
       }).join("") + '</div></div>'
     : "";
   document.querySelectorAll("#cookToday [data-cook-recipe]").forEach(function(el){
@@ -2334,7 +2442,7 @@ function showTable(slot){
   var wrap = $("slotsWrap");
   wrap.classList.add("just-filled");
   if(slot) highlightSlot(slot);
-  $("tableSection").scrollIntoView({ behavior: reducedMotion ? "auto" : "smooth", block:"start" });
+  $("tableSection").scrollIntoView({ behavior:"instant", block:"start" });
   setTimeout(function(){ wrap.classList.remove("just-filled"); }, 1600);
 }
 /* 蒸籠／食材配抽屜：開蓋揭曉在抽屜裡，用完關起來，桌子一直在原地 */
@@ -2364,13 +2472,18 @@ function openDecision(mode, intent){
   setDecisionMode(mode);
   var wasHidden = $("decisionOverlay").classList.contains("hidden");
   $("decisionOverlay").classList.remove("hidden");
-  if(wasHidden){ lockScroll(); pushLayer("decision"); }
+  if(wasHidden){
+    lockScroll(); pushLayer("decision");
+    refreshDrawerInert();
+    $("decisionBack").focus({ preventScroll:true });
+  }
   var sheet = document.querySelector(".decision-sheet");
   if(sheet) sheet.scrollTop = 0;
 }
 function closeDecisionActual(){
   if($("decisionOverlay").classList.contains("hidden")) return;
   $("decisionOverlay").classList.add("hidden");
+  refreshDrawerInert();
   unlockScroll();
 }
 function closeDecision(){
@@ -2474,7 +2587,7 @@ function openReplaceChooser(r, onPick, onCancel){
       var cur = byId[t[slot]];
       return '<button class="picker-item" data-replace-slot="'+slot+'" aria-label="換掉'+esc(cur.name)+'，改放'+esc(r.name)+'">' +
         pixelIcon(cur.icon, cur.color, 40) +
-        '<span><span class="p-name">'+esc(cur.name)+'</span><br />' +
+        '<span class="p-text"><span class="p-name">'+esc(cur.name)+'</span>' +
         '<span class="p-meta">'+CATS[cur.cat]+' · '+cur.time+' 分鐘</span></span>' +
         '<span class="p-current">換這道</span></button>';
     }).join("") +
@@ -3112,8 +3225,8 @@ function openShoppingList(){
   });
 }
 
-/* 日期列入口：節日窗口內一點直達那桌詳情，平常進約會菜單列表。
-   從今日菜單進去逛的人是客人：只看介紹，沒有套用按鈕。 */
+/* 日期列入口（只在廚房／餐桌計畫）：節日窗口內一點直達那桌詳情，
+   平常進約會菜單列表。用傳菜單連結進來的人是客人：只看介紹，沒有套用按鈕。 */
 function openDateEntry(){
   var id = $("dateEntry").dataset.festival;
   if(currentView === "menu" || shareGuest) festivalGuest = true;
@@ -3291,6 +3404,7 @@ function openSheet(html, opts){
   overlay.innerHTML = '<div class="sheet" role="dialog" aria-modal="true">' +
     sheetBarHtml(opts.back) + html + '</div>';
   $("sheetRoot").appendChild(overlay);
+  refreshDrawerInert();
   overlay.addEventListener("click", function(e){
     if(e.target === overlay) goBack();
   });
@@ -3318,6 +3432,7 @@ function closeTopSheetActual(){
   var overlay = overlays[overlays.length - 1];
   if(!overlay) return;
   overlay.remove();
+  refreshDrawerInert();
   unlockScroll();
 }
 function closeSheet(){
@@ -3638,7 +3753,7 @@ function openFestival(id){
       var r = byId[rid];
       return '<button class="picker-item" data-course="'+rid+'">' +
         pixelIcon(r.icon, r.color, 40) +
-        '<span><span class="p-name">'+esc(r.name)+'</span><br />' +
+        '<span class="p-text"><span class="p-name">'+esc(r.name)+'</span>' +
         '<span class="p-meta">'+CATS[r.cat]+' · '+r.time+' 分鐘</span></span></button>';
     }).join("") +
     (guest ? '' :
@@ -3746,23 +3861,27 @@ function openPicker(date, slot, chain){
     var current = t[currentSlot] ? byId[t[currentSlot]] : null;
     var tabs = [{ id:"all", label:"全部" }].concat(
       CAT_ORDER.map(function(k){ return { id:k, label:CATS[k] }; }));
+    /* 緊湊頁首：標題＋一行副標＋進度列會捲走（標題收起），
+       分類頁籤＋搜尋列 sticky 留在返回列下方，捲到哪都篩得到。
+       搜尋、幫我抽一道、完成同一列，不再各佔一列把菜推到半屏外。 */
     $("pickerBody").innerHTML =
-      '<div class="sheet-head"><div><h2>' + (current ? "換這一道" : "挑一道菜") + '</h2>' +
-      '<p style="margin:4px 0 0; color:var(--ink-soft)">' + dateLabel(date) +
-      '，四格自由選，任何分類都能放' + (chain ? "，選完自動跳下一空格" : "") + '</p></div>' +
+      '<div class="picker-intro"><div class="picker-title-row">' +
+      '<div class="picker-title-text"><h2>' + (current ? "換這一道" : "挑一道菜") + '</h2>' +
+      '<p class="picker-sub">' + (chain ? "四格自由選，選完跳下一格"
+        : dateLabel(date) + " · 四格自由選") + '</p></div>' +
       '<button class="sheet-close" data-close aria-label="關閉">×</button></div>' +
       progressHtml() +
-      (current ? '<div class="picker-current">現在這格：<b>' + esc(current.name) + '</b>（' + CATS[current.cat] + '），點下面任何一道直接換。</div>' : '') +
+      (current ? '<div class="picker-current"><span class="picker-current-text">現在這格：<b>' + esc(current.name) + '</b>（' + CATS[current.cat] + '），點下面直接換</span>' +
+        '<button class="text-link picker-clear" id="pickerClear">清空這格</button></div>' : '') +
+      '</div>' +
+      '<div class="picker-sticky">' +
       '<div class="picker-cat-row" role="group" aria-label="挑菜分類">' + tabs.map(function(c){
         return '<button class="chip" data-picker-cat="'+c.id+'" aria-pressed="'+(filterCat === c.id)+'">'+c.label+'</button>';
       }).join("") + '</div>' +
-      '<div class="search-row" style="margin-top:12px"><label class="search-box">' +
-      '<span aria-hidden="true">⌕</span><input id="pickerSearch" type="search" placeholder="搜尋菜名" aria-label="搜尋菜色" /></label></div>' +
-      '<div class="picker-tools">' +
-      '<button class="text-link" id="pickerDraw">幫我抽一道 ›</button>' +
-      (current ? '<button class="text-link" id="pickerClear">清空這格</button>' : '') +
-      '<span class="spacer"></span>' +
-      '<button class="btn-green" id="pickerDone" style="padding:10px 22px">完成</button></div>' +
+      '<div class="picker-search-row"><label class="search-box">' +
+      '<span aria-hidden="true">⌕</span><input id="pickerSearch" type="search" placeholder="搜尋菜名" aria-label="搜尋菜色" /></label>' +
+      '<button class="text-link picker-draw" id="pickerDraw">幫我抽一道 ›</button>' +
+      '<button class="btn-green picker-done" id="pickerDone">完成</button></div></div>' +
       '<div id="pickerList"></div>';
     function listHtml(q){
       var tt = tableOf(date);
@@ -3774,7 +3893,7 @@ function openPicker(date, slot, chain){
         return '<button class="picker-item'+(isCurrent ? " current-pick" : "")+'" data-pick="'+r.id+'"' +
           (elsewhere ? ' disabled aria-disabled="true"' : '') + '>' +
           pixelIcon(r.icon, r.color, 40) +
-          '<span><span class="p-name">'+esc(r.name)+'</span><br />' +
+          '<span class="p-text"><span class="p-name">'+esc(r.name)+'</span>' +
           '<span class="p-meta">'+CATS[r.cat]+' · '+r.time+' 分鐘 · '+esc(r.hook)+'</span></span>' +
           (isCurrent ? '<span class="p-current">目前這道</span>'
             : elsewhere ? '<span class="p-current">已在餐桌上</span>' : '') + '</button>';
@@ -3800,6 +3919,8 @@ function openPicker(date, slot, chain){
           x.setAttribute("aria-pressed", x === el ? "true" : "false");
         });
         refreshList();
+        var sh = document.querySelector(".sheet");
+        if(sh) sh.scrollTop = 0; /* 換分類回到清單頂，不停在舊分類的深處 */
       });
     });
     $("pickerSearch").addEventListener("input", refreshList);
@@ -3974,6 +4095,7 @@ function leaveHome(){
   }
   switchView("menu");
   setBackgroundInert(false);
+  refreshDrawerInert();
   $("home").inert = true;
   var menuNav = document.querySelector('nav.bottom button[data-view="menu"]');
   if(menuNav) menuNav.focus({ preventScroll:true });
