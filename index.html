@@ -744,7 +744,6 @@
   html.snap-on{scroll-snap-type:none} /* 不吸附、不強制一屏，捲動順順的 */
   body{padding-bottom:calc(var(--nav-h) + max(env(safe-area-inset-bottom,0px), var(--bottom-padding,0px)) + 30px)}
   #tableSection{min-height:0; display:block; padding-bottom:0}
-  .menu-head{margin-top:8px}
   .menu-cards{display:flex; flex-direction:column; gap:10px; margin-top:6px}
   .menu-card{display:flex; align-items:center; gap:14px; width:100%; min-height:80px; text-align:left;
     background:var(--paper); border:2px solid var(--line); border-radius:18px; padding:10px 14px 10px 12px}
@@ -768,8 +767,6 @@
   @media (prefers-color-scheme: dark){ .old-menu-badge{color:var(--gold)} }
   .kitchen-toggle{margin:2px auto 14px}
   .kitchen-head{display:flex; align-items:baseline; gap:10px; margin:2px 2px 10px}
-  .kitchen-head h2{margin:0; font-size:21px; color:var(--green); white-space:nowrap}
-  @media (prefers-color-scheme: dark){ .kitchen-head h2{color:var(--gold)} }
   .kitchen-progress{font-size:13.5px; color:var(--ink-soft); white-space:nowrap}
   #kitchenPrep .slots{gap:10px}
   #kitchenPrep .slot{min-height:120px; height:120px; padding:10px 10px 8px}
@@ -818,15 +815,15 @@
   .share-kitchen-note .btn-gold{width:100%; min-height:48px; font-size:16px}
 
   /* ---------- 頂部間距統一（Claude review）：全分頁同一把尺 ----------
-     安全區下 12 → 招牌 → 12 → 日期列 44 → 12 → 條紋線 8 → 20 → 頁標題／切換
-     → 12 → 第一張卡；卡片間 12；左右邊距 16。任何東西不貼線。 */
+     安全區下 12 → 招牌 → 12 → 日期列 44 → 12 → 條紋線 8 → 20 → 第一張卡／切換
+     → 12 → 內容；卡片間 12；左右邊距 16。任何東西不貼線。
+     分頁名稱底部導覽已經講了，頁面上不重複標題。 */
   header .wrap{padding:calc(12px + env(safe-area-inset-top,0px)) 16px 12px}
-  /* 條紋線佔自己的 8px，不疊在 padding 上：日期列→12→線→20→標題 */
+  /* 條紋線佔自己的 8px，不疊在 padding 上：日期列→12→線→20→第一張卡／切換 */
   header::after{position:static; display:block; height:8px}
   .date-entry{margin-top:12px; min-height:44px; height:44px; padding:0 14px}
   section.view{padding-top:20px}
   .sec-head{margin:0 0 12px}
-  .menu-head{margin-top:0}
   .kitchen-toggle{margin:0 auto 12px}
   .kitchen-head{margin:0 2px 12px; flex-wrap:nowrap}
   .kitchen-progress{flex:1; min-width:0; overflow:hidden; text-overflow:ellipsis}
@@ -978,7 +975,6 @@
 
   <!-- ================= 今日菜單：給點進來的人，唯讀 ================= -->
   <section class="view" id="view-menu" aria-label="今日菜單">
-    <div class="sec-head menu-head"><h2>今日菜單</h2><span class="sub" id="menuDateLabel"></span></div>
     <div id="menuBody"></div>
 
   </section>
@@ -991,7 +987,6 @@
     </div>
     <div id="kitchenPrep">
       <div class="kitchen-head">
-        <h2>備今天</h2>
         <span class="kitchen-progress" id="kitchenProgress"></span>
         <span class="save-state" id="saveState" role="status"></span>
       </div>
@@ -1006,7 +1001,7 @@
 
     </div>
   <div id="kitchenRecipes" class="hidden" aria-label="我的食譜">
-    <div class="sec-head"><h2>我的食譜</h2><span class="sub" id="recipeCount"></span><button class="add-recipe-btn" id="addRecipeBtn">＋ 新增食譜</button></div>
+    <div class="sec-head"><span class="sub" id="recipeCount"></span><button class="add-recipe-btn" id="addRecipeBtn">＋ 新增食譜</button></div>
     <div class="search-row">
       <label class="search-box">
         <span aria-hidden="true">⌕</span>
@@ -1092,7 +1087,6 @@
 
   <!-- ================= 餐桌計畫 ================= -->
   <section class="view hidden" id="view-plan" aria-label="餐桌計畫">
-    <div class="sec-head"><h2>餐桌計畫</h2><span class="sub">日曆排日子，約會菜單先想好整桌</span></div>
     <div class="segmented" id="planSegmented" role="group" aria-label="計畫檢視">
       <button data-plan="calendar" aria-pressed="true">日曆</button>
       <button data-plan="festival" aria-pressed="false">約會菜單</button>
@@ -1121,7 +1115,7 @@
         <p class="ux-note"><b>設計筆記 · 範本優於空白頁＋情境式呈現：</b>約會菜單不該寫「還沒有菜單」。先擺範本——人數、預算、菜色、備餐時間軸都預填好，用改的，永遠不用從零想像。入口放在頂部日期列，固定寫「約會菜單」；節日前 7 天（農曆新年 14 天）一點直達那桌的詳情，平常進列表，不加新卡、不繞路。從今日菜單進去逛的人是客人，只看介紹、沒有套用按鈕。低頻功能不配常駐分頁，但要找得到、需要時自己浮上來。</p>
         <p class="ux-note"><b>設計筆記 · 收尾：</b>決定完不算結束——把下一步（買什麼）直接交到你手上，任務才真的完成。清單先合併重複食材、再把常備調味料收起來，市場裡只看要買的。</p>
         <p class="ux-note"><b>設計筆記 · 漸進式揭露：</b>先概覽、再食材、最後一步一畫面的烹飪模式。資訊切成小塊（Chunking），手沾滿麵粉也看得懂；廚房小筆記獨立成框，永遠不混進步驟。</p>
-        <p class="ux-note"><b>設計筆記 · 間距同一把尺：</b>全分頁頂部都一樣——安全區下 12、招牌到日期列 12、日期列 44 高、離條紋線 12、線下 20 才是頁標題、標題到第一張卡 12、卡片間 12、左右邊距 16。間距統一，眼睛不用在每一頁重新找起點，也沒有東西貼著線。提示只講畫面上還看不到的事（例如連結已複製、可以復原），不重複唸一次已經顯示的文字。</p>
+        <p class="ux-note"><b>設計筆記 · 間距同一把尺：</b>全分頁頂部都一樣——安全區下 12、招牌到日期列 12、日期列 44 高、離條紋線 12、線下 20 直接是第一張卡或功能切換、卡片間 12、左右邊距 16。間距統一，眼睛不用在每一頁重新找起點，也沒有東西貼著線。分頁名稱底部導覽已經講了，正在看的那一頁上面不再重複一次標題；提示也只講畫面上還看不到的事（例如連結已複製、可以復原），不重複唸一次已經顯示的文字。</p>
       </div>
     </div>
   </section>
@@ -1766,9 +1760,6 @@ function renderMenu(){
   var dishes = SLOTS.filter(function(slot){ return t[slot]; })
     .map(function(slot){ return { slot:slot, r:byId[t[slot]] }; })
     .filter(function(x){ return x.r; });
-  $("menuDateLabel").textContent = shortDateLabel(dateIso) +
-    (dateIso === TODAY && IS_CHRISTMAS_DAY ? " 聖誕節" :
-     dateIso === TODAY && IS_CHRISTMAS_EVE ? " 平安夜" : "");
   var body = $("menuBody");
   if(!dishes.length){
     if(hasArrangedBefore && !fromShare){
