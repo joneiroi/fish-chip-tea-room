@@ -115,7 +115,6 @@
   .slots{display:grid; grid-template-columns:1fr 1fr; gap:12px}
   .slot{position:relative; background:var(--paper); border:2px solid var(--line); border-radius:18px;
     padding:14px 14px 12px; text-align:left; width:100%; min-height:118px; display:flex; flex-direction:column; gap:4px}
-  .slot .slot-label{font-size:13px; font-weight:700; letter-spacing:.06em; color:var(--ink-soft); white-space:nowrap}
   .slot .plate{width:52px; height:52px; margin:2px auto 0; border-radius:50%;
     border:3px dashed var(--line); display:grid; place-items:center; color:var(--ink-soft); font-size:20px}
   .slot .empty-hint{text-align:center; font-size:13px; color:var(--ink-soft); white-space:nowrap}
@@ -305,7 +304,6 @@
   .day-table h3{margin:0 0 10px; font-size:19px; white-space:nowrap}
   .slot-row{display:flex; align-items:center; gap:10px; padding:7px 0; border-top:1.5px dashed var(--line)}
   .slot-row:first-of-type{border-top:none}
-  .slot-row .s-label{flex:none; width:44px; font-size:13px; font-weight:700; letter-spacing:.06em; color:var(--ink-soft); white-space:nowrap}
   .slot-row .s-dish{flex:1; min-width:0; text-align:left; font-weight:700; padding:6px 4px; min-height:44px; text-wrap:balance; line-break:strict}
   .slot-row .s-empty{flex:1; text-align:left; color:var(--ink-soft); border:2px dashed var(--line);
     border-radius:11px; padding:8px 12px; font-weight:700; background:var(--cream-2); white-space:nowrap}
@@ -802,21 +800,15 @@
   .picker-current{margin-top:12px; background:var(--chip); border-radius:14px; padding:11px 14px; font-size:14.5px}
   .picker-item.current-pick{border-color:var(--gold-deep)}
   .picker-item .p-current{margin-left:auto; flex:none; font-size:12.5px; font-weight:700; color:var(--gold-deep); white-space:nowrap}
-  .slot-head-row{display:flex; align-items:center; justify-content:space-between; gap:6px; min-height:30px}
-  .slot-skip{flex:none; border:1.5px solid var(--line); background:var(--cream-2); color:var(--ink-soft);
-    border-radius:999px; padding:3px 9px; font-size:12.5px; font-weight:700; white-space:nowrap; min-height:32px}
+  /* 四格自由選：格子不綁分類，分類只是菜自己的標籤 */
   .slot.empty-slot .plate{width:44px; height:44px}
-  .slot.skipped{border-style:dashed; background:var(--chip); color:var(--ink-soft)}
-  .slot.skipped .skipped-text{text-align:center; font-weight:700; font-size:15.5px; color:var(--ink-soft); margin-top:10px}
-  .slot.skipped .restore-pill{align-self:center; margin-top:9px; border:2px solid var(--green); color:var(--green);
-    background:var(--paper); border-radius:999px; padding:4px 18px; font-weight:700; font-size:13.5px; white-space:nowrap}
-  @media (prefers-color-scheme: dark){ .slot.skipped .restore-pill{border-color:var(--gold); color:var(--gold)} }
+  #kitchenPrep .slot-main{justify-content:center}
+  .slot .dish-meta{display:flex; align-items:center; justify-content:center; gap:6px; flex-wrap:wrap}
+  .slot .slot-cat{font-size:11.5px; padding:1px 8px}
+  .replace-cancel{width:100%; margin-top:14px}
   .picker-cat-row{display:flex; gap:6px; margin-top:12px}
   .picker-cat-row .chip{flex:1 1 0; min-width:0; padding:7px 2px; font-size:14.5px; min-height:42px}
-  .picker-progress span.skipped{background:transparent; border:1.5px dashed var(--line); color:var(--ink-soft)}
   .picker-item:disabled{opacity:.55; cursor:not-allowed}
-  .slot-row .s-skipped{flex:1; color:var(--ink-soft); font-weight:700}
-  .slot-row .s-restore{flex:none; color:var(--gold-deep); font-weight:700; min-height:44px; padding:6px 8px; white-space:nowrap}
   .guest-ing-list{margin:8px 0 0; padding:0; list-style:none}
   .guest-ing-list li{display:flex; justify-content:space-between; gap:12px; padding:9px 12px; margin-top:8px;
     background:var(--paper); border:1.5px solid var(--line); border-radius:12px}
@@ -1247,8 +1239,8 @@
       <div class="notes-block" id="notesBlock">
         <p class="ux-note"><b>設計筆記 · 門檻與儀式（Threshold &amp; Ritual）：</b>門口每次開啟都在，這是茶室的儀式，不是路障——所以只有一顆金色主按鈕「進來坐坐」，推門進去直接看到今日菜單；煮飯的人再去「廚房」排菜、掀蒸籠。背景音樂預設靜音，不嘗試自動播放、也不跳錯誤訊息；想聽的人點右上角開關才播，開關文案只講現在的狀態。點招牌隨時能回門口。傳菜單連結點開也先到門口，進來坐坐就看到那桌菜。</p>
         <p class="ux-note"><b>設計筆記 · 角色分離（Role-based IA）：</b>點進來的人只想看今天吃什麼，煮飯的人要排菜、抽菜、看步驟——兩種人塞在同一頁，兩邊都不順。所以今日菜單完全唯讀：只展示排好的菜，點菜名只看介紹，不能刪、不能換；所有操作收進「廚房」分頁。菜單靠連結傳遞：排好按「傳菜單給他」，菜名編進網址，他點開推門進來就看到這桌，不用登入、不用雲端。</p>
-        <p class="ux-note"><b>設計筆記 · 一條主路、兩條次路：</b>廚房第一屏先給你看桌子現況（四格），再給一顆跟著狀態變的主按鈕：空桌「讓蒸籠挑」、填一半「讓蒸籠補完（保留已選）」、齊了「確認菜單」、確認後「傳菜單給他」。自己挑不用另設入口——點格子就是；選完自動跳下一空格，一次挑完不用重開清單；點已選的菜直接換，不先跳食譜。蒸籠和食材配是抽屜，開蓋揭曉保留，用完關起來回到桌子，不把餐桌推到看不見。每一層都有返回鍵、手機返回手勢也只退一格，上一層的捲動和已選狀態都保留；選好的菜單自動存在這支手機，重新整理不消失；刪菜、換菜、重抽、清空都能復原，覆蓋手挑的菜之前先問一句；確認後改菜會提醒重新傳連結，不讓他看到舊版還以為是新的；複製連結只說「連結已複製，貼給他」，真的用分享傳出去才說已傳送。四格下方「今天要煮」整列可點，直接開食譜，不靠角落小字。</p>
-        <p class="ux-note"><b>設計筆記 · 分類只有一套：</b>主菜／配菜／湯品／主食貫穿全站——食譜篩選、廚房的格子、約會菜單範本、自己挑抽屜都用同一組，不再有藏在配菜格裡的第五類。「全部」時依分類分段排好（一致性＋分組，Gestalt 的接近原則），選了單一分類就不再重複標題；卡片只留菜名、時間和最多一個條件標籤，掃一眼就分得清。按「＋今日」之後回饋有三層：按鈕自己變「已加入 ✓」、底部導覽上方滑出布條寫明「已加入主菜：菜名」、布條上的「查看廚房」帶你去確認，復原也在同一條布條上；那一格已經有菜時會先問換不換，不偷偷覆蓋。備今天每一格都能按「今天不需要」跳過（跳過的格變灰、點恢復就回來，也能復原），進度只算沒跳過的格（跳過湯就是已排 x/3），確認與傳連結照常，客人只看到排好的菜。挑菜抽屜有全部／主菜／配菜／湯品／主食頁籤，預設停在該格分類，任何菜都能放任何格、卡片標真分類，不用跑去我的食譜；蒸籠抽菜與用食材配永遠不填跳過的格，選「想喝湯」會把湯格恢復。</p>
+        <p class="ux-note"><b>設計筆記 · 一條主路、兩條次路：</b>廚房第一屏先給你看桌子現況（四格），再給一顆跟著狀態變的主按鈕：空桌「讓蒸籠挑」、排了 1–3 道主按鈕就是「確認菜單」（想補滿再按次要的「讓蒸籠補完」）、確認後「傳菜單給他」。自己挑不用另設入口——點格子就是；選完自動跳下一空格，一次挑完不用重開清單；點已選的菜直接換，不先跳食譜。蒸籠和食材配是抽屜，開蓋揭曉保留，用完關起來回到桌子，不把餐桌推到看不見。每一層都有返回鍵、手機返回手勢也只退一格，上一層的捲動和已選狀態都保留；選好的菜單自動存在這支手機，重新整理不消失；刪菜、換菜、重抽、清空都能復原，覆蓋手挑的菜之前先問一句；確認後改菜會提醒重新傳連結，不讓他看到舊版還以為是新的；複製連結只說「連結已複製，貼給他」，真的用分享傳出去才說已傳送。四格下方「今天要煮」整列可點，直接開食譜，不靠角落小字。</p>
+        <p class="ux-note"><b>設計筆記 · 四格自由選：</b>主菜／配菜／湯品／主食是菜的分類標籤，不是格子的名字——四格完全自由，想排兩道配菜加一道主菜、第四格空著也可以。進度永遠是已排 x/4，排 1 道就能確認、傳連結，客人只看到排好的菜，空格不出現。按「＋今日」先進第一個空格，完全不問；四格都滿了才跳出「要換掉哪一道」，列出現在四道自己選，不自動盯著同分類那道。挑菜抽屜頁籤預設「全部」，全部／主菜／配菜／湯品／主食只是篩選。蒸籠「配一桌」在內部配均衡的一桌（含主食）再放進自由格，「補完」只補空格、保留手挑，心情錨點照舊；用食材配也只補空格。分享連結照舊編四個位置，空位是「-」，舊連結照樣打得開。</p>
         <p class="ux-note"><b>設計筆記 · 反向搜尋（Reverse Search）：</b>蒸籠是「食譜 → 食材」（先決定吃什麼，再列購買清單）；用食材配把方向倒過來——「食材 → 食譜」，因為你常常先買菜、後決定。這叫以限制為先的決策（Constraint-first）：手邊有什麼，就是最強的篩選條件。它從廚房的「用食材配」進來、不是新分頁，抽屜裡不再重複放一排模式切換，因為任務沒變（決定今天吃什麼），變的只是起點；多一個分頁反而讓人先煩惱「該去哪一頁」。結果用「現在就能做／差 1 樣」分組而不是只給完美答案，這是滿意即可（Satisficing）：差一樣也能煮，缺的那樣順路買就好。</p>
         <p class="ux-note"><b>設計筆記 · 一份資料，多種檢視：</b>日曆和約會菜單不是兩個目的地，是同一份計畫的兩種縮放——日曆看「哪天吃什麼」，約會菜單看「那一桌怎麼安排」。在約會菜單套用的菜，日曆上立刻看得到，因為餐桌引用食譜，永遠不複製。「本週」檢視拿掉了：日曆已經能看接下來的日子，多一個檢視只是多一個要猜的地方。</p>
         <p class="ux-note"><b>設計筆記 · 範本優於空白頁＋情境式呈現：</b>約會菜單不該寫「還沒有菜單」。先擺範本——人數、預算、菜色、備餐時間軸都預填好，用改的，永遠不用從零想像。入口放在頂部日期列，固定寫「約會菜單」；節日前 7 天（農曆新年 14 天）一點直達那桌的詳情，平常進列表，不加新卡、不繞路。從今日菜單進去逛的人是客人，只看介紹、沒有套用按鈕。低頻功能不配常駐分頁，但要找得到、需要時自己浮上來。</p>
@@ -1448,8 +1440,9 @@ function ensureRecipes(){
 }
 
 /* ---------- 計畫資料：一份資料，多種檢視 ---------- */
-function emptySkipped(){ return { main:false, side:false, soup:false, staple:false }; }
-function emptyTable(){ return { main:null, side:null, soup:null, staple:null, skipped:emptySkipped() }; }
+/* 四格是自由格：main/side/soup/staple 只是四個位置的內部代號（分享連結照位置編），
+   不綁分類，任何菜都能放任何格 */
+function emptyTable(){ return { main:null, side:null, soup:null, staple:null }; }
 var plan = {};
 function setPlan(date, slot, id){ if(!plan[date]) plan[date] = emptyTable(); plan[date][slot] = id; }
 setPlan("2026-12-10","soup","r3");
@@ -1461,16 +1454,9 @@ setPlan("2026-12-19","main","r6");
 setPlan("2026-12-21","side","r9");
 setPlan("2026-12-23","soup","r11");
 function tableOf(date){ if(!plan[date]) plan[date] = emptyTable(); return plan[date]; }
-function slotForCat(cat){ return cat; } /* 預設格子跟分類同名，但任何菜都能放進任何格 */
-function skippedOf(t){ if(!t.skipped) t.skipped = emptySkipped(); return t.skipped; }
-function isSkipped(t, slot){ return !!(t && t.skipped && t.skipped[slot] && !t[slot]); }
-function activeSlots(t){ return SLOTS.filter(function(s){ return !isSkipped(t, s); }); }
-function skipLabel(slot){ return slot === "soup" ? "今天不喝湯" : "不需要這格"; }
-function setSkipped(date, slot, on){
-  var t = tableOf(date);
-  if(on) t[slot] = null;
-  skippedOf(t)[slot] = !!on;
-}
+function emptySlotsOf(t){ return SLOTS.filter(function(s){ return !t[s]; }); }
+function firstEmptySlot(t){ return emptySlotsOf(t)[0] || null; }
+function filledCount(t){ return SLOTS.filter(function(s){ return t[s]; }).length; }
 
 /* ---------- 節日範本 ---------- */
 var festivals = [
@@ -1677,28 +1663,20 @@ function validSlots(obj){
     seen[id] = true;
     out[slot] = id;
   }
-  if(obj.skipped && typeof obj.skipped === "object"){
-    SLOTS.forEach(function(s){ if(obj.skipped[s] && !out[s]) out.skipped[s] = true; });
-  }
-  return out;
+  return out; /* 舊資料的 skipped 直接忽略：空格就是空格 */
 }
 function slotsEqual(a, b){
   if(!a || !b) return false;
   return SLOTS.every(function(s){ return (a[s] || null) === (b[s] || null); });
 }
-function tableEqual(a, b){
-  return slotsEqual(a, b) && SLOTS.every(function(s){ return isSkipped(a, s) === isSkipped(b, s); });
-}
+function tableEqual(a, b){ return slotsEqual(a, b); }
 function cloneSlots(t){
-  var out = { main:t.main || null, side:t.side || null, soup:t.soup || null, staple:t.staple || null,
-              skipped:emptySkipped() };
-  if(t && t.skipped) SLOTS.forEach(function(s){ if(t.skipped[s] && !out[s]) out.skipped[s] = true; });
-  return out;
+  return { main:t.main || null, side:t.side || null, soup:t.soup || null, staple:t.staple || null };
 }
 function copyTable(dst, src){
   var c = cloneSlots(src);
   SLOTS.forEach(function(s){ dst[s] = c[s]; });
-  dst.skipped = c.skipped;
+  delete dst.skipped;
   return dst;
 }
 function saveState(){
@@ -1916,8 +1894,6 @@ $("notesToggle2").addEventListener("click", toggleNotes);
 /* ============================================================
    今日菜單（客人，唯讀）＋廚房備今天（煮飯的人）
    ============================================================ */
-function slotLabel(slot){ return CATS[slot]; }
-function coreFilled(t){ return ["main","side","soup"].filter(function(x){ return t[x]; }).length; }
 function renderMenu(){
   var t, dateIso, fromShare = !!shareMenu;
   if(fromShare){ t = shareMenu.slots; dateIso = shareMenu.date; }
@@ -2020,74 +1996,35 @@ function renderShareKitchenNote(){
     } else doApply();
   });
 }
-function skipSlot(date, slot, opts){
-  opts = opts || {};
-  var before = cloneSlots(tableOf(date));
-  setSkipped(date, slot, true);
-  if(date === TODAY) hasArrangedBefore = true;
-  syncAll();
-  undoToast(CATS[slot] + "這格今天先跳過", function(){
-    copyTable(tableOf(date), before);
-    syncAll();
-    if(opts.onUndo) opts.onUndo();
-  });
-  if(opts.onDone) opts.onDone();
-}
-function restoreSlot(date, slot){
-  var before = cloneSlots(tableOf(date));
-  setSkipped(date, slot, false);
-  syncAll();
-  undoToast(CATS[slot] + "這格回來了", function(){
-    copyTable(tableOf(date), before);
-    syncAll();
-  });
-}
 function renderTodaySlots(){
   renderShareKitchenNote();
   var t = tableOf(TODAY);
-  var filled = SLOTS.filter(function(s){ return t[s]; }).length;
+  var filled = filledCount(t);
   if(filled > 0) hasArrangedBefore = true;
   /* 改了菜不丟掉已確認的那一版：留著比對，介面會提醒「尚未重新傳送」，
-     也能一鍵復原成確認版——選好的菜單不會因為手滑就消失 */
-  var active = activeSlots(t).length;
+     也能一鍵復原成確認版——選好的菜單不會因為手滑就消失。
+     四格自由選：空格只寫「＋ 挑一道」，有菜的格子標菜自己的分類。 */
   $("todaySlots").innerHTML = SLOTS.map(function(slot){
     var r = t[slot] ? byId[t[slot]] : null;
-    if(isSkipped(t, slot)){
-      return '<button class="slot skipped" data-slot-card="'+slot+'" data-restore-slot="'+slot+'" ' +
-        'aria-label="'+CATS[slot]+'今天不需要，點我恢復這一格">' +
-        '<span class="slot-label">'+slotLabel(slot)+'</span>' +
-        '<span class="skipped-text">'+skipLabel(slot)+'</span>' +
-        '<span class="restore-pill">恢復</span></button>';
-    }
     if(!r){
       return '<div class="slot empty-slot" data-slot-card="'+slot+'">' +
-        '<div class="slot-head-row"><span class="slot-label">'+slotLabel(slot)+'</span>' +
-        '<button class="slot-skip" data-skip-slot="'+slot+'" aria-label="今天不需要'+CATS[slot]+'這一格">今天不需要</button></div>' +
-        '<button class="slot-main" data-pick-slot="'+slot+'" aria-label="'+CATS[slot]+'還空著，點我挑一道">' +
+        '<button class="slot-main" data-pick-slot="'+slot+'" aria-label="空格，點我挑一道">' +
         '<span class="plate" aria-hidden="true">＋</span>' +
-        '<span class="empty-hint">點我自己挑</span></button></div>';
+        '<span class="empty-hint">挑一道</span></button></div>';
     }
     return '<div class="slot filled" data-slot-card="'+slot+'">' +
-      '<span class="slot-label">'+slotLabel(slot)+'</span>' +
-      '<button class="slot-main" data-pick-slot="'+slot+'" aria-label="'+CATS[slot]+'格是'+esc(r.name)+'（'+CATS[r.cat]+'），點我直接換菜">' +
+      '<button class="slot-main" data-pick-slot="'+slot+'" aria-label="'+esc(r.name)+'（'+CATS[r.cat]+'），點我直接換菜">' +
         '<span class="dish-icon">'+pixelIcon(r.icon, r.color, 42)+'</span>' +
         '<span class="dish-name">'+esc(r.name)+'</span>' +
-        '<span class="dish-meta">'+(r.cat !== slot ? CATS[r.cat]+' · ' : '')+r.time+' 分鐘 · '+r.diff+'</span>' +
+        '<span class="dish-meta"><span class="tag slot-cat">'+CATS[r.cat]+'</span>' +
+        '<span>'+r.time+' 分鐘 · '+r.diff+'</span></span>' +
       '</button></div>';
   }).join("");
-  $("kitchenProgress").textContent = active === 0 ? "四格都先跳過了" :
-    filled === active ? (active === 4 ? "四道齊了" : "齊了 · 已排 " + filled + "/" + active + " 道")
-    : "已排 " + filled + "/" + active + " 道";
+  $("kitchenProgress").textContent = filled === 4 ? "四道齊了" : "已排 " + filled + "/4 道";
   document.querySelectorAll("#todaySlots [data-pick-slot]").forEach(function(el){
     el.addEventListener("click", function(){
       openPicker(TODAY, el.getAttribute("data-pick-slot"), true);
     });
-  });
-  document.querySelectorAll("#todaySlots [data-skip-slot]").forEach(function(el){
-    el.addEventListener("click", function(){ skipSlot(TODAY, el.getAttribute("data-skip-slot")); });
-  });
-  document.querySelectorAll("#todaySlots [data-restore-slot]").forEach(function(el){
-    el.addEventListener("click", function(){ restoreSlot(TODAY, el.getAttribute("data-restore-slot")); });
   });
   /* 今天要煮：已選的菜整列可點，直接開食譜 */
   var cookList = SLOTS.filter(function(slot){ return t[slot] && byId[t[slot]]; });
@@ -2110,9 +2047,8 @@ function renderTodaySlots(){
 }
 function renderKitchenActions(){
   var t = tableOf(TODAY);
-  var filled = SLOTS.filter(function(s){ return t[s]; }).length;
-  var active = activeSlots(t).length;
-  var emptyActive = active - filled;
+  var filled = filledCount(t);
+  var emptyN = 4 - filled;
   var confirmedSame = confirmedMenu && tableEqual(confirmedMenu.slots, t);
   var sharedSame = lastSharedMenu && lastSharedMenu.date === TODAY &&
     slotsEqual(lastSharedMenu.slots, t);
@@ -2134,16 +2070,14 @@ function renderKitchenActions(){
     secondary = '<div class="kitchen-secondary-row">' +
       '<button class="btn-outline" id="restoreConfirmedBtn">復原成確認版</button>' +
       '<button class="btn-outline" id="kitchenFridgeBtn">用食材配</button></div>';
-  } else if(active === 0){
-    primary = '<button class="btn-gold" id="restoreAllBtn">恢復四格</button>';
-    secondary = "";
   } else if(filled === 0){
     primary = '<button class="btn-gold" id="kitchenSteamerBtn">讓蒸籠挑</button>';
     secondary = '<button class="btn-outline" id="kitchenFridgeBtn">用食材配</button>';
-  } else if(emptyActive > 0){
-    primary = '<button class="btn-gold" id="kitchenSteamerBtn">讓蒸籠補完（保留已選）</button>';
+  } else if(emptyN > 0){
+    /* 排 1 道就能確認：確認是主按鈕，補完退到次要，不催人填滿 */
+    primary = '<button class="btn-gold" id="confirmMenuBtn">確認菜單</button>';
     secondary = '<div class="kitchen-secondary-row">' +
-      '<button class="btn-outline" id="confirmMenuBtn">確認菜單</button>' +
+      '<button class="btn-outline" id="kitchenSteamerBtn">讓蒸籠補完</button>' +
       '<button class="btn-outline" id="kitchenFridgeBtn">用食材配</button></div>';
   } else {
     primary = '<button class="btn-gold" id="confirmMenuBtn">確認菜單</button>';
@@ -2154,7 +2088,7 @@ function renderKitchenActions(){
   if(undoTable && !confirmedSame){
     far += '<button class="text-link" id="undoRedrawBtn">復原上一桌 ›</button>';
   }
-  if(filled > 0 || active < 4){
+  if(filled > 0){
     far += '<button class="text-link" id="clearTableBtn">清空整桌</button>';
   }
   $("kitchenActions").innerHTML =
@@ -2166,13 +2100,6 @@ function renderKitchenActions(){
   if(sb) sb.addEventListener("click", function(){ openDecision("steamer", "fill"); });
   var fb = $("kitchenFridgeBtn");
   if(fb) fb.addEventListener("click", function(){ openDecision("fridge", "fill"); });
-  var ra = $("restoreAllBtn");
-  if(ra) ra.addEventListener("click", function(){
-    var before = cloneSlots(tableOf(TODAY));
-    SLOTS.forEach(function(s){ skippedOf(tableOf(TODAY))[s] = false; });
-    syncAll();
-    undoToast("四格都回來了", function(){ copyTable(tableOf(TODAY), before); syncAll(); });
-  });
   var rb = $("redrawBtn");
   if(rb) rb.addEventListener("click", function(){
     /* 整桌重抽會換掉手挑的菜：先問一句，抽完也還能復原 */
@@ -2204,8 +2131,7 @@ function renderKitchenActions(){
   if(clearBtn) clearBtn.addEventListener("click", function(){
     confirmAction({
       title:"清空整桌？",
-      body: filled > 0 ? "今天排好的 " + filled + " 道菜會全部撤下，跳過的格子也會恢復。清空後還能復原。"
-        : "跳過的格子會全部恢復。清空後還能復原。",
+      body: "今天排好的 " + filled + " 道菜會全部撤下。清空後還能復原。",
       confirmLabel:"清空", cancelLabel:"先不要",
       back:"返回廚房",
       onConfirm:function(){
@@ -2318,7 +2244,7 @@ function parseShareMenu(){
   var slots = emptyTable(), any = false, seenShare = {};
   for(var i = 0; i < 4; i++){
     var id = parts[i+1];
-    if(id === "-" || id === "") continue; /* 跳過的格在連結裡就是空的，客人只看到排好的菜 */
+    if(id === "-" || id === "") continue; /* 空格在連結裡就是 "-"，客人只看到排好的菜 */
     var r = byId[id];
     if(!r || seenShare[id]) return; /* 連結壞掉就當沒這回事，不顯示錯菜 */
     seenShare[id] = true;
@@ -2343,11 +2269,6 @@ $("moodChips").innerHTML = MOODS.map(function(m){
 document.querySelectorAll("#moodChips .chip").forEach(function(c){
   c.addEventListener("click", function(){
     mood = c.getAttribute("data-mood");   /* 只改心情，絕不偷改抽法 */
-    if(mood === "soup" && isSkipped(tableOf(TODAY), "soup")){
-      setSkipped(TODAY, "soup", false);
-      syncAll();
-      toast("想喝湯，湯品格恢復了");
-    }
     document.querySelectorAll("#moodChips .chip").forEach(function(x){
       x.setAttribute("aria-pressed", x === c ? "true" : "false");
     });
@@ -2427,12 +2348,8 @@ function setDecisionMode(mode){
 }
 function openDecision(mode, intent){
   drawIntent = intent || "fill";
-  if(mode === "steamer" && mood === "soup" && isSkipped(tableOf(TODAY), "soup")){
-    setSkipped(TODAY, "soup", false);
-    syncAll();
-  }
   var t = tableOf(TODAY);
-  var emptyCore = activeSlots(t).filter(function(x){ return !t[x]; });
+  var emptyCore = emptySlotsOf(t);
   if(mode === "steamer"){
     drawScope = (drawIntent === "fill" && emptyCore.length === 1) ? "one" : "combo";
     document.querySelectorAll("#scopeToggle button").forEach(function(x){
@@ -2500,7 +2417,7 @@ function hideAddBanner(){
 }
 function showAddBanner(r, undoFn){
   hideToast();
-  $("addBannerText").textContent = "已加入" + CATS[r.cat] + "：" + r.name;
+  $("addBannerText").textContent = "已加入今日餐桌：" + r.name;
   bannerUndoFn = undoFn || null;
   $("addBannerUndo").classList.toggle("hidden", !undoFn);
   var b = $("addBanner");
@@ -2544,45 +2461,64 @@ function confirmAction(opts){
     if(opts.onCancel) opts.onCancel();
   });
 }
-/* 那一格已經有別道菜時，先問要不要換，不偷偷覆蓋 */
-function confirmReplace(existing, r, onConfirm, onCancel){
-  confirmAction({
-    title:"換掉這道？",
-    body:CATS[r.cat] + "已經有「" + existing.name + "」，要換成「" + r.name + "」嗎？換完還能復原。",
-    confirmLabel:"就換這道", cancelLabel:"先不要",
-    onConfirm:onConfirm, onCancel:onCancel
+/* 四格都滿了才問：列出現在四道，自己選換掉哪一道，不自動盯同分類 */
+function openReplaceChooser(r, onPick, onCancel){
+  hideAddBanner(); /* 布條不蓋換菜清單 */
+  var t = tableOf(TODAY);
+  openSheet(
+    '<div class="sheet-head"><div><h2>四格都滿了，要換掉哪一道？</h2>' +
+    '<p style="margin:6px 0 0; color:var(--ink-soft); text-wrap:balance; line-break:strict">' +
+    '把「' + esc(r.name) + '」放上桌，點一道換掉它。換完還能復原。</p></div>' +
+    '<button class="sheet-close" data-close aria-label="關閉">×</button></div>' +
+    SLOTS.map(function(slot){
+      var cur = byId[t[slot]];
+      return '<button class="picker-item" data-replace-slot="'+slot+'" aria-label="換掉'+esc(cur.name)+'，改放'+esc(r.name)+'">' +
+        pixelIcon(cur.icon, cur.color, 40) +
+        '<span><span class="p-name">'+esc(cur.name)+'</span><br />' +
+        '<span class="p-meta">'+CATS[cur.cat]+' · '+cur.time+' 分鐘</span></span>' +
+        '<span class="p-current">換這道</span></button>';
+    }).join("") +
+    '<button class="btn-outline replace-cancel" id="replaceCancelBtn">先不要</button>',
+    { back:"返回" }
+  );
+  var done = false;
+  document.querySelectorAll("[data-replace-slot]").forEach(function(el){
+    el.addEventListener("click", function(){
+      if(done) return; done = true;
+      onPick(el.getAttribute("data-replace-slot"));
+    });
+  });
+  $("replaceCancelBtn").addEventListener("click", function(){
+    if(done) return; done = true;
+    closeSheet();
+    if(onCancel) onCancel();
   });
 }
-/* 所有「加入今日」的入口都走這裡：放上桌 → 同步按鈕狀態 → 布條 */
+/* 所有「加入今日」的入口都走這裡：先進第一個空格，不問、不綁分類；
+   四格全滿才跳換菜清單。放上桌 → 同步按鈕狀態 → 布條 */
 function addToToday(r, opts){
   opts = opts || {};
-  var slot = slotForCat(r.cat);
-  var existingId = tableOf(TODAY)[slot];
   if(SLOTS.some(function(s){ return tableOf(TODAY)[s] === r.id; })){
     toast("「" + r.name + "」已經在桌上了");   /* 連點不會重複加入 */
-    if(opts.onDone) opts.onDone();
+    if(opts.onDone) opts.onDone(null, false);
     return;
   }
-  function commit(){
+  function commit(slot, viaChooser){
     var prevId = tableOf(TODAY)[slot];
-    var prevSkipped = isSkipped(tableOf(TODAY), slot);
     tableOf(TODAY)[slot] = r.id;
-    skippedOf(tableOf(TODAY))[slot] = false; /* 明確加入這道，就把這一格恢復 */
     syncAll();
-    var undoFn = (prevId || prevSkipped) ? function(){
+    var undoFn = prevId ? function(){
       tableOf(TODAY)[slot] = prevId;
-      skippedOf(tableOf(TODAY))[slot] = prevSkipped;
       syncAll();
     } : null;
+    if(viaChooser) closeSheet();
     if(!opts.noBanner) showAddBanner(r, undoFn);
     else if(undoFn) undoToast("已換成「" + r.name + "」", undoFn);
-    if(opts.onDone) opts.onDone();
+    if(opts.onDone) opts.onDone(slot, viaChooser);
   }
-  if(existingId && !opts.skipConfirm){
-    confirmReplace(byId[existingId], r, commit, opts.onCancel);
-  } else {
-    commit();
-  }
+  var empty = firstEmptySlot(tableOf(TODAY));
+  if(empty) commit(empty, false);
+  else openReplaceChooser(r, function(slot){ commit(slot, true); }, opts.onCancel);
 }
 document.querySelectorAll("#scopeToggle button").forEach(function(b){
   b.addEventListener("click", function(){
@@ -2633,16 +2569,12 @@ function animateDraw(pool, done){
 function drawOne(){
   if(drawing){ if(pendingFinish) pendingFinish(); return; }
   var t = tableOf(TODAY);
-  var emptySlots = activeSlots(t).filter(function(x){ return !t[x]; });
-  var pool = moodPool().filter(function(r){ return !isSkipped(t, r.cat); });
-  if(drawIntent === "fill" && emptySlots.length){
-    pool = pool.filter(function(r){ return emptySlots.indexOf(r.cat) >= 0; });
-    if(pool.length === 0){
-      pool = recipes.filter(function(r){
-        return emptySlots.indexOf(r.cat) >= 0 &&
-          SLOTS.map(function(x){ return t[x]; }).indexOf(r.id) < 0;
-      });
-    }
+  /* 自由格：抽一道不看空格的「分類」，心情池裡任何一道都能進空格 */
+  var pool = moodPool();
+  if(pool.length === 0){
+    pool = recipes.filter(function(r){
+      return SLOTS.map(function(x){ return t[x]; }).indexOf(r.id) < 0;
+    });
   }
   if(pool.length === 0){ toast("這個條件下沒有菜了，換個心情試試"); return; }
   drawing = true; currentCombo = null;
@@ -2656,76 +2588,96 @@ function drawOne(){
       '<button class="btn-gold" id="acceptBtn">就吃這個</button>' +
       '<button class="btn-outline" id="againBtn">再掀一次</button>');
     $("acceptBtn").addEventListener("click", function(){
-      var slot = slotForCat(result.cat);
-      var prevId = tableOf(TODAY)[slot];
-      tableOf(TODAY)[slot] = result.id;
-      syncAll();
-      currentDraw = null; resetDrawButtons();
-      closeDecision(); showTable(result.cat);
-      if(prevId && prevId !== result.id){
-        undoToast("已換成「" + result.name + "」", function(){
-          tableOf(TODAY)[slot] = prevId; syncAll();
-        });
+      function commit(slot, viaChooser){
+        var prevId = tableOf(TODAY)[slot];
+        tableOf(TODAY)[slot] = result.id;
+        syncAll();
+        currentDraw = null; resetDrawButtons();
+        if(viaChooser) closeSheet();
+        closeDecision(); showTable(slot);
+        if(prevId && prevId !== result.id){
+          undoToast("已換成「" + result.name + "」", function(){
+            tableOf(TODAY)[slot] = prevId; syncAll();
+          });
+        }
       }
+      var empty = firstEmptySlot(tableOf(TODAY));
+      if(empty) commit(empty, false);
+      else openReplaceChooser(result, function(slot){ commit(slot, true); });
     });
     $("againBtn").addEventListener("click", drawOne);
     $("viewBtn").addEventListener("click", function(){ openRecipe(result.id, false, "返回蒸籠"); });
   });
 }
+/* 配一桌／補完要補的分類：內部配均衡（含主食），心情是錨點；
+   已手挑的分類算進去，缺什麼補什麼，補完只進空格 */
+function balancedCats(t, count, redraw, ignoreMood){
+  var have = redraw ? [] : SLOTS.filter(function(x){ return t[x]; })
+    .map(function(x){ return byId[t[x]].cat; });
+  var wanted = [];
+  if(!ignoreMood && mood === "soup" && have.indexOf("soup") < 0) wanted.push("soup");
+  if(!ignoreMood && mood === "treat" && have.indexOf("main") < 0) wanted.push("main");
+  CAT_ORDER.forEach(function(cat){
+    if(wanted.length < count && have.indexOf(cat) < 0 && wanted.indexOf(cat) < 0) wanted.push(cat);
+  });
+  var i = 0;
+  while(wanted.length < count){ wanted.push(CAT_ORDER[i % CAT_ORDER.length]); i++; }
+  return wanted.slice(0, count);
+}
 function drawCombo(){
   if(drawing){ if(pendingFinish) pendingFinish(); return; }
+  var t = tableOf(TODAY);
+  var redraw = drawIntent === "redraw";
+  var targets = redraw ? SLOTS.slice() : emptySlotsOf(t);
+  if(!targets.length){ toast("四道齊了，想換菜點格子就好"); return; }
   drawing = true; currentDraw = null;
   var pool = moodPool();
-  var onTable = SLOTS.map(function(s){ return tableOf(TODAY)[s]; });
+  var onTable = SLOTS.map(function(s){ return t[s]; });
+  var chosenIds = [];
   function pickCat(cat){
-    var inMood = pool.filter(function(r){ return r.cat === cat; });
+    var inMood = pool.filter(function(r){ return r.cat === cat && chosenIds.indexOf(r.id) < 0; });
     if(inMood.length) return pickFrom(inMood, null);
     var fallback = recipes.filter(function(r){
-      return r.cat === cat && onTable.indexOf(r.id) < 0;
+      return r.cat === cat && onTable.indexOf(r.id) < 0 && chosenIds.indexOf(r.id) < 0;
     });
-    if(mood === "quick"){
+    if(!fallback.length) fallback = recipes.filter(function(r){
+      return r.cat === cat && chosenIds.indexOf(r.id) < 0;
+    });
+    if(mood === "quick" && fallback.length){
       /* 沒有 15 分鐘內的，就挑這一類最快的——錨點是「盡量快」，不是卡死 */
       var minT = Math.min.apply(null, fallback.map(function(r){ return r.time; }));
       return pickFrom(fallback.filter(function(r){ return r.time === minT; }), null);
     }
     return pickFrom(fallback, null); /* 錨點以外的道，自由配 */
   }
-  var t = tableOf(TODAY);
-  /* 配一桌填滿沒跳過的格（含主食）；補完只補空格，手挑的保留，跳過的格永遠不填 */
-  var active = activeSlots(t);
-  var targets = drawIntent === "redraw" ? active.slice() :
-    active.filter(function(x){ return !t[x]; });
-  if(!targets.length){
-    drawing = false;
-    toast(active.length ? "都齊了" : "四格都先跳過了，先恢復一格");
-    return;
-  }
-  var combo = targets.map(pickCat);
+  var cats = balancedCats(t, targets.length, redraw);
+  var combo = targets.map(function(slot, idx){
+    var r = pickCat(cats[idx]);
+    chosenIds.push(r.id);
+    return { slot:slot, r:r };
+  });
   animateDraw(pool.length ? pool : recipes, function(){
     drawing = false; currentCombo = combo;
     $("drawName").innerHTML = '<span class="name pop">' +
-      (drawIntent === "redraw" ? "新的一桌，剛剛好" :
-       targets.length < active.length ? "補好了，剛剛好" : "這一桌，剛剛好") + '</span>';
+      (redraw ? "新的一桌，剛剛好" :
+       targets.length < 4 ? "補好了，剛剛好" : "這一桌，剛剛好") + '</span>';
     $("comboArea").innerHTML = '<div class="combo-row" style="grid-template-columns:repeat(' +
-      combo.length + ',1fr)">' + combo.map(function(r){
-      return '<div class="combo-item"><div class="c-label">'+CATS[r.cat]+'</div>' +
-        pixelIcon(r.icon, r.color, 40) +
-        '<div class="c-name">'+esc(r.name)+'</div></div>';
+      combo.length + ',1fr)">' + combo.map(function(x){
+      return '<div class="combo-item"><div class="c-label">'+CATS[x.r.cat]+'</div>' +
+        pixelIcon(x.r.icon, x.r.color, 40) +
+        '<div class="c-name">'+esc(x.r.name)+'</div></div>';
     }).join("") + '</div>';
     setDrawActions(
       '<button class="btn-gold" id="acceptComboBtn">就吃這一桌</button>' +
       '<button class="btn-outline" id="againComboBtn">再掀一次</button>');
     $("acceptComboBtn").addEventListener("click", function(){
-      if(drawIntent === "redraw"){
-        undoTable = cloneSlots(tableOf(TODAY));
-      }
-      combo.forEach(function(r){ tableOf(TODAY)[slotForCat(r.cat)] = r.id; });
+      if(redraw) undoTable = cloneSlots(tableOf(TODAY));
+      combo.forEach(function(x){ tableOf(TODAY)[x.slot] = x.r.id; });
       syncAll();
-      var wasRedraw = drawIntent === "redraw";
       var prevTable = undoTable;
       currentCombo = null; resetDrawButtons();
-      closeDecision(); showTable(combo[0].cat);
-      if(wasRedraw && prevTable){
+      closeDecision(); showTable(combo[0].slot);
+      if(redraw && prevTable){
         undoToast("整桌換好了", function(){
           copyTable(tableOf(TODAY), prevTable);
           undoTable = null; syncAll();
@@ -2904,7 +2856,6 @@ function renderFridgeResults(){
   }
   var have = selectedCanonSet();
   var analyzed = recipes
-    .filter(function(r){ return !isSkipped(tableOf(TODAY), r.cat); })
     .map(function(r){ return analyzeRecipe(r, have); })
     .filter(function(a){ return a.owned.length > 0; });
   analyzed.sort(function(x, y){
@@ -2947,8 +2898,8 @@ function renderFridgeResults(){
     el.addEventListener("click", function(){
       /* 就吃這個：關抽屜、回到廚房，剛填的那格亮起來 */
       var r = byId[el.getAttribute("data-match-accept")];
-      addToToday(r, { noBanner:true, onDone:function(){
-        closeDecision(); showTable(r.cat);
+      addToToday(r, { noBanner:true, onDone:function(slot){
+        closeDecision(); showTable(slot);
       }});
     });
   });
@@ -2962,9 +2913,10 @@ function renderComboBar(){
   var has = selectedIngs.length > 0;
   $("fridgeExample").classList.toggle("hidden", has);
   $("fridgeComboBtn").classList.toggle("hidden", !has);
-  var labels = activeSlots(tableOf(TODAY)).map(function(s){ return s === "soup" ? "湯" : CATS[s]; });
+  var emptyN = emptySlotsOf(tableOf(TODAY)).length;
   $("fridgeComboHint").textContent = has
-    ? (labels.length ? labels.join("＋") + "，盡量用你有的、少買缺的" : "四格都先跳過了，先恢復一格再配")
+    ? (emptyN ? "補滿 " + emptyN + " 個空格，盡量用你有的、少買缺的"
+              : "四格都滿了，會先問你要不要換成配好的一桌")
     : "先點幾樣冰箱裡有的食材，或用範例試試看";
 }
 $("fridgeComboBtn").addEventListener("click", fridgeCombo);
@@ -2974,26 +2926,36 @@ $("fridgeExample").addEventListener("click", function(){
 });
 function fridgeCombo(){
   var have = selectedCanonSet();
+  var t = tableOf(TODAY);
+  /* 只補空格、保留手挑；四格全滿才整桌配（會先問） */
+  var empty = emptySlotsOf(t);
+  var targets = empty.length ? empty : SLOTS.slice();
+  var cats = balancedCats(t, targets.length, !empty.length, true);
+  var onTable = SLOTS.map(function(x){ return t[x]; });
   function pool(cat){
-    return recipes.filter(function(r){ return r.cat === cat; })
+    return recipes.filter(function(r){
+        return r.cat === cat && (!empty.length || onTable.indexOf(r.id) < 0);
+      })
       .map(function(r){ return analyzeRecipe(r, have); });
   }
-  var cats = activeSlots(tableOf(TODAY)); /* 跳過的格不配、不填 */
-  if(!cats.length){ toast("四格都先跳過了，先恢復一格再配"); return; }
   var pools = cats.map(pool);
   var best = null;
   (function walk(idx, combo){
     if(idx < pools.length){
-      pools[idx].forEach(function(a){ walk(idx + 1, combo.concat([a])); });
+      pools[idx].forEach(function(a){
+        if(combo.some(function(x){ return x.a.recipe.id === a.recipe.id; })) return;
+        walk(idx + 1, combo.concat([{ slot:targets[idx], a:a }]));
+      });
       return;
     }
     var ownedSet = {}, missingSet = {}, counts = {}, time = 0;
-    combo.forEach(function(a){
+    combo.forEach(function(x){
+      var a = x.a;
       time += a.recipe.time;
       a.owned.forEach(function(o){ ownedSet[o.canon] = o.label; counts[o.canon] = (counts[o.canon]||0)+1; });
-      a.missing.forEach(function(x){
-        if(!have[x.canon]) missingSet[x.canon] = x.label;
-        counts[x.canon] = (counts[x.canon]||0)+1;
+      a.missing.forEach(function(m){
+        if(!have[m.canon]) missingSet[m.canon] = m.label;
+        counts[m.canon] = (counts[m.canon]||0)+1;
       });
     });
     var ownedN = Object.keys(ownedSet).length;
@@ -3005,15 +2967,15 @@ function fridgeCombo(){
     }
   })(0, []);
   if(!best) return;
-  var overwriting = best.combo.some(function(a){
-    var cur = tableOf(TODAY)[slotForCat(a.recipe.cat)];
-    return cur && cur !== a.recipe.id;
+  var overwriting = best.combo.some(function(x){
+    var cur = tableOf(TODAY)[x.slot];
+    return cur && cur !== x.a.recipe.id;
   });
   if(overwriting){
     confirmAction({
       title:"換成配好的這一桌？",
-      body:"桌上已經有你挑好的菜，配一桌會把這一桌換成：" +
-        best.combo.map(function(a){ return a.recipe.name; }).join("、") + "。換完還能復原。",
+      body:"四格都滿了，配一桌會把這一桌換成：" +
+        best.combo.map(function(x){ return x.a.recipe.name; }).join("、") + "。換完還能復原。",
       confirmLabel:"就換這一桌", cancelLabel:"先不要",
       back:"返回用食材配",
       onConfirm:function(){ applyFridgeCombo(best); }
@@ -3024,14 +2986,14 @@ function fridgeCombo(){
 }
 function applyFridgeCombo(best){
   var beforeTable = cloneSlots(tableOf(TODAY));
-  best.combo.forEach(function(a){
-    tableOf(TODAY)[slotForCat(a.recipe.cat)] = a.recipe.id;
+  best.combo.forEach(function(x){
+    tableOf(TODAY)[x.slot] = x.a.recipe.id;
   });
   syncAll();
   var missingLabels = Object.keys(best.missing).map(function(k){ return best.missing[k]; });
   var usedCanon = {};
-  best.combo.forEach(function(a){
-    a.owned.forEach(function(o){ usedCanon[o.canon] = true; });
+  best.combo.forEach(function(x){
+    x.a.owned.forEach(function(o){ usedCanon[o.canon] = true; });
   });
   var mushroomUsed = MUSHROOMS.some(function(m){ return usedCanon[m]; });
   var unused = selectedIngs.filter(function(x){
@@ -3039,7 +3001,7 @@ function applyFridgeCombo(best){
   });
   $("fridgeComboArea").innerHTML =
     '<div class="combo-missing"><b>配好了：</b>' +
-    best.combo.map(function(a){ return esc(a.recipe.name); }).join("、") + '<br />' +
+    best.combo.map(function(x){ return esc(x.a.recipe.name); }).join("、") + '<br />' +
     (missingLabels.length
       ? '<b>還缺：</b>' + missingLabels.map(esc).join("、") +
         '。確認餐桌後，購買清單會一起列給你。'
@@ -3051,9 +3013,9 @@ function applyFridgeCombo(best){
     '</div>' +
     '<div class="sheet-actions"><button class="btn-gold" id="fridgeDoneBtn">回廚房看餐桌</button></div>';
   $("fridgeDoneBtn").addEventListener("click", function(){
-    closeDecision(); showTable(best.combo[0].recipe.cat);
+    closeDecision(); showTable(best.combo[0].slot);
   });
-  if(SLOTS.some(function(s){ return beforeTable[s] && beforeTable[s] !== tableOf(TODAY)[s]; })){
+  if(SLOTS.some(function(s){ return beforeTable[s] !== tableOf(TODAY)[s]; })){
     undoToast("用你的食材配好一桌了", function(){
       copyTable(tableOf(TODAY), beforeTable);
       syncAll();
@@ -3292,7 +3254,7 @@ function renderRecipes(){
           tableOf(TODAY)[slot] = r.id; syncAll();
         });
       } else {
-        addToToday(r); /* 按鈕變「已加入 ✓」＋上方布條，格子有人會先問換不換 */
+        addToToday(r); /* 先進空格；四格全滿才問換哪一道 */
       }
     });
   });
@@ -3460,7 +3422,8 @@ function openRecipe(id, guest, backLabel){
   });
   $("sheetAddToday").addEventListener("click", function(){
     addToToday(r, {
-      onDone: closeSheet   /* 加好退回上一層，布條接手確認；不換就留在這道食譜 */
+      onDone: function(slot, viaChooser){ if(!viaChooser) closeSheet(); }
+      /* 直接加入就退回上一層；經換菜清單加入則留在這道食譜，布條接手確認 */
     });
   });
   var delBtn = $("sheetDeleteRecipe");
@@ -3567,19 +3530,14 @@ function slotRowsHtml(date){
   var t = tableOf(date);
   return SLOTS.map(function(slot){
     var r = t[slot] ? byId[t[slot]] : null;
-    if(isSkipped(t, slot)){
-      return '<div class="slot-row"><span class="s-label">'+CATS[slot]+'</span>' +
-        '<span class="s-skipped">'+skipLabel(slot)+'</span>' +
-        '<button class="s-restore" data-restore-assign="'+date+'|'+slot+'" aria-label="恢復'+CATS[slot]+'這一格">恢復</button></div>';
-    }
     if(!r){
-      return '<div class="slot-row"><span class="s-label">'+CATS[slot]+'</span>' +
-        '<button class="s-empty" data-assign="'+date+'|'+slot+'">＋ 挑一道'+CATS[slot]+'</button></div>';
+      return '<div class="slot-row">' +
+        '<button class="s-empty" data-assign="'+date+'|'+slot+'">＋ 挑一道</button></div>';
     }
-    return '<div class="slot-row"><span class="s-label">'+CATS[slot]+'</span>' +
+    return '<div class="slot-row">' +
       '<button class="s-dish" data-open-recipe="'+r.id+'">'+esc(r.name)+
       ' <span style="color:var(--ink-soft); font-weight:500; font-size:13px; white-space:nowrap">'+
-      (r.cat !== slot ? CATS[r.cat]+' · ' : '')+r.time+' 分鐘</span></button>' +
+      CATS[r.cat]+' · '+r.time+' 分鐘</span></button>' +
       '<button class="s-x" data-unassign="'+date+'|'+slot+'" aria-label="移除'+esc(r.name)+'">×</button></div>';
   }).join("");
 }
@@ -3587,12 +3545,6 @@ function bindSlotRows(root){
   root.querySelectorAll("[data-assign]").forEach(function(el){
     el.addEventListener("click", function(){
       var p = el.getAttribute("data-assign").split("|"); openPicker(p[0], p[1]);
-    });
-  });
-  root.querySelectorAll("[data-restore-assign]").forEach(function(el){
-    el.addEventListener("click", function(){
-      var p = el.getAttribute("data-restore-assign").split("|");
-      restoreSlot(p[0], p[1]);
     });
   });
   root.querySelectorAll("[data-unassign]").forEach(function(el){
@@ -3727,19 +3679,14 @@ function openFestival(id){
     var apply = $("applyFestival");
     if(apply) apply.addEventListener("click", function(){
       var target = tableOf(f.date);
-      var overwriting = f.courses.some(function(rid){
-        var slot = slotForCat(byId[rid].cat);
+      var overwriting = f.courses.some(function(rid, idx){
+        var slot = SLOTS[idx];
         return target[slot] && target[slot] !== rid;
       });
       function doApply(){
         var beforeTable = cloneSlots(tableOf(f.date));
-        var usedSlots = {};
-        f.courses.forEach(function(rid){
-          var slot = slotForCat(byId[rid].cat);
-          if(usedSlots[slot]) return; /* 同一格只放一道，不互相覆蓋 */
-          usedSlots[slot] = true;
-          tableOf(f.date)[slot] = rid;
-          skippedOf(tableOf(f.date))[slot] = false;
+        f.courses.forEach(function(rid, idx){
+          tableOf(f.date)[SLOTS[idx]] = rid; /* 自由格：照範本順序放，剩下的格空著 */
         });
         syncAll(); closeSheet();
         switchView("plan");
@@ -3766,21 +3713,19 @@ function openFestival(id){
 }
 
 /* ---------- 自己挑抽屜：選完自動跳下一空格，一次挑完不用重開 ----------
-   每一格都能跳過（今天不需要），也能放任何分類的菜：
-   頁籤預設停在這一格的分類，切「全部」就能挑別類，不用跑去我的食譜。 */
+   四格自由選：頁籤預設「全部」，分類頁籤只是篩選，任何菜都能放任何格。 */
 function openPicker(date, slot, chain){
   ensureRecipes(); /* 挑菜抽屜每一類都列得出菜 */
   var currentSlot = slot;
-  var filterCat = slot;
+  var filterCat = "all";
   openSheet('<div id="pickerBody"></div>',
     { back: chain ? "返回廚房" : "返回餐桌計畫" });
   function progressHtml(){
     var t = tableOf(date);
-    return '<div class="picker-progress" aria-label="挑菜進度">' + SLOTS.map(function(x){
-      var skipped = isSkipped(t, x);
-      var cls = (x === currentSlot ? "current" : (t[x] ? "done" : "")) + (skipped ? " skipped" : "");
-      var label = (x === "soup" ? "湯" : CATS[x]) +
-        (skipped ? " 不需要" : (t[x] ? " ✓" : ""));
+    return '<div class="picker-progress" aria-label="挑菜進度">' +
+      '<span>已排 ' + filledCount(t) + '/4</span>' + SLOTS.map(function(x){
+      var cls = x === currentSlot ? "current" : (t[x] ? "done" : "");
+      var label = t[x] && byId[t[x]] ? CATS[byId[t[x]].cat] + " ✓" : "空格";
       return '<span class="'+cls+'">'+label+'</span>';
     }).join("") + '</div>';
   }
@@ -3794,7 +3739,7 @@ function openPicker(date, slot, chain){
   }
   function nextEmptySlot(){
     var t = tableOf(date);
-    return activeSlots(t).filter(function(x){ return x !== currentSlot && !t[x]; })[0];
+    return SLOTS.filter(function(x){ return x !== currentSlot && !t[x]; })[0];
   }
   function render(){
     var t = tableOf(date);
@@ -3802,9 +3747,9 @@ function openPicker(date, slot, chain){
     var tabs = [{ id:"all", label:"全部" }].concat(
       CAT_ORDER.map(function(k){ return { id:k, label:CATS[k] }; }));
     $("pickerBody").innerHTML =
-      '<div class="sheet-head"><div><h2>' + (current ? "換" : "挑") + CATS[currentSlot] + '格</h2>' +
+      '<div class="sheet-head"><div><h2>' + (current ? "換這一道" : "挑一道菜") + '</h2>' +
       '<p style="margin:4px 0 0; color:var(--ink-soft)">' + dateLabel(date) +
-      '，這一格可以放任何分類' + (chain ? "，選完自動跳下一格" : "") + '</p></div>' +
+      '，四格自由選，任何分類都能放' + (chain ? "，選完自動跳下一空格" : "") + '</p></div>' +
       '<button class="sheet-close" data-close aria-label="關閉">×</button></div>' +
       progressHtml() +
       (current ? '<div class="picker-current">現在這格：<b>' + esc(current.name) + '</b>（' + CATS[current.cat] + '），點下面任何一道直接換。</div>' : '') +
@@ -3815,7 +3760,6 @@ function openPicker(date, slot, chain){
       '<span aria-hidden="true">⌕</span><input id="pickerSearch" type="search" placeholder="搜尋菜名" aria-label="搜尋菜色" /></label></div>' +
       '<div class="picker-tools">' +
       '<button class="text-link" id="pickerDraw">幫我抽一道 ›</button>' +
-      '<button class="text-link" id="pickerSkip">' + (date === TODAY ? "今天不需要" : "不需要這格") + '</button>' +
       (current ? '<button class="text-link" id="pickerClear">清空這格</button>' : '') +
       '<span class="spacer"></span>' +
       '<button class="btn-green" id="pickerDone" style="padding:10px 22px">完成</button></div>' +
@@ -3833,7 +3777,7 @@ function openPicker(date, slot, chain){
           '<span><span class="p-name">'+esc(r.name)+'</span><br />' +
           '<span class="p-meta">'+CATS[r.cat]+' · '+r.time+' 分鐘 · '+esc(r.hook)+'</span></span>' +
           (isCurrent ? '<span class="p-current">目前這道</span>'
-            : elsewhere ? '<span class="p-current">已在'+CATS[elsewhere]+'格</span>' : '') + '</button>';
+            : elsewhere ? '<span class="p-current">已在餐桌上</span>' : '') + '</button>';
       }).join("");
     }
     function bindPicks(){
@@ -3872,30 +3816,15 @@ function openPicker(date, slot, chain){
       if(!pool.length){ toast("這個分類的菜都已經在桌上了"); return; }
       choose(pickFrom(pool, null));
     });
-    $("pickerSkip").addEventListener("click", function(){
-      var skippedSlot = currentSlot;
-      skipSlot(date, skippedSlot, {
-        onDone:function(){
-          if(!chain){ closeSheet(); return; }
-          var next = nextEmptySlot();
-          if(next){ currentSlot = next; filterCat = next; render(); }
-          else { closeSheet(); showTable(skippedSlot); }
-        },
-        onUndo:function(){
-          if($("pickerBody")){ currentSlot = skippedSlot; filterCat = skippedSlot; render(); }
-        }
-      });
-    });
     var clearBtn = $("pickerClear");
     if(clearBtn) clearBtn.addEventListener("click", function(){
       var clearedSlot = currentSlot;
       var clearedId = tableOf(date)[clearedSlot];
       tableOf(date)[clearedSlot] = null;
-      skippedOf(tableOf(date))[clearedSlot] = false;
       syncAll(); render();
-      undoToast(CATS[clearedSlot] + "這格清空了", function(){
+      undoToast("這格清空了", function(){
         tableOf(date)[clearedSlot] = clearedId; syncAll();
-        if($("pickerBody")){ currentSlot = clearedSlot; filterCat = clearedSlot; render(); }
+        if($("pickerBody")){ currentSlot = clearedSlot; render(); }
       });
     });
     var sheet = document.querySelector(".sheet");
@@ -3908,16 +3837,13 @@ function openPicker(date, slot, chain){
     setTimeout(function(){ choosing = false; }, 150);
     var chosenSlot = currentSlot;
     var prevId = tableOf(date)[chosenSlot];
-    var prevSkipped = isSkipped(tableOf(date), chosenSlot);
     tableOf(date)[chosenSlot] = r.id;
-    skippedOf(tableOf(date))[chosenSlot] = false;
     syncAll();
-    if((prevId && prevId !== r.id) || prevSkipped){
+    if(prevId && prevId !== r.id){
       undoToast("已換成「" + r.name + "」", function(){
         tableOf(date)[chosenSlot] = prevId;
-        skippedOf(tableOf(date))[chosenSlot] = prevSkipped;
         syncAll();
-        if($("pickerBody")){ currentSlot = chosenSlot; filterCat = chosenSlot; render(); }
+        if($("pickerBody")){ currentSlot = chosenSlot; render(); }
       });
     }
     if(!chain){
@@ -3926,7 +3852,7 @@ function openPicker(date, slot, chain){
     }
     var next = nextEmptySlot();
     if(next){
-      currentSlot = next; filterCat = next; render();
+      currentSlot = next; render(); /* 頁籤停在使用者選的分類，不跟著格子跑 */
     } else {
       closeSheet(); showTable(chosenSlot);
     }
